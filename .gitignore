@@ -1,0 +1,16 @@
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local editor leftovers
+*.swp
+*.swo
+*~
+
+# Local secrets, captures and scratch data
+.env
+.env.local
+.local/
+
+# Add stack-specific build outputs only after technology selection.
