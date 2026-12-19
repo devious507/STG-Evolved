@@ -22,6 +22,7 @@ The goal is comparable diagnostic capability rather than exact visual or binary 
 ## Intentional departures
 
 - The new UI is independently designed and need not match the original layout.
+- The live graph uses an original MRTG-inspired visual language (high-contrast grid, clear rate scale and differentiated series) without copying STG or MRTG artwork, screenshots, source or exact UI layout.
 - Do not reproduce the original log header's plaintext community string.
 - Preserve Counter64 precision and handle ambiguous counter wraps or reset events explicitly.
 - Do not depend on Windows-only SNMP runtime libraries.

@@ -5,8 +5,10 @@ These are proposed milestones, not release dates.
 ## 0 — Planning and design review
 
 - Review this project scope and agent workflow with the maintainer.
-- Compare toolkit, programming language, SNMP library and licensing alternatives.
-- Choose stack, supported OS versions, packaging, test strategy and measurement semantics.
+- Complete the Net-SNMP feasibility check for Qt 6/C++, GPL-3.0-or-later and the required platforms.
+- Verify Qt 6.8, CMake 3.21+ and Net-SNMP packaging on the required platforms and architectures.
+- Complete the remaining design, packaging, test-strategy and measurement-semantics details.
+- After an approved public remote repository exists, add cost-conscious CI for native build/test checks; run packaging and clean-machine validation only for release candidates.
 - Review requirements and approved design before writing application code.
 
 ## 1 — Measurement feasibility
@@ -14,10 +16,11 @@ These are proposed milestones, not release dates.
 - Demonstrate read-only local simulator polling.
 - Implement and test counter/gauge measurement, timing, errors and cancellation.
 - Verify the chosen libraries build for the required platforms and architectures.
+- Measure startup, memory and graph redraw behavior on the required platforms, then set numeric performance budgets.
 
 ## 2 — Usable diagnostic application
 
-- Connect monitoring sessions to an original two-series graph interface.
+- Connect monitoring sessions to the project-owned Qt Widgets `QPainter` two-series graph renderer.
 - Add configuration, units, statistics, scale and error presentation.
 - Implement portable profiles, optional logging and concurrent sessions.
 
@@ -25,9 +28,9 @@ These are proposed milestones, not release dates.
 
 - Validate feature acceptance and clean-machine packaging on required targets.
 - Verify universal macOS output and native Windows x86-64 operation.
-- Finish user documentation, license and distribution policy.
+- Finish user documentation, GPL-3.0-or-later notices, dependency attributions and distribution policy.
 - Conduct independent review and obtain maintainer release approval.
 
 ## Later candidates
 
-Evaluate Linux packaging, Windows ARM64, SNMPv3, IPv6, interface discovery, dark mode, extra series and legacy profile import. Promote candidates only after review and approval.
+Evaluate Linux packaging, Windows ARM64, SNMPv3, IPv6, interface discovery, dark mode, extra series, configurable graph timeframes and legacy profile import. Promote candidates only after review and approval.
