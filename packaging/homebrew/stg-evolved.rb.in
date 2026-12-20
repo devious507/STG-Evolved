@@ -23,6 +23,7 @@ class StgEvolved < Formula
            "-DOPENSSL_ROOT_DIR=#{Formula["openssl@4"].opt_prefix}"
     system "cmake", "--build", "build", "--target", "stg_evolved"
     bin.install "build/stg_evolved"
+    pkgshare.install "LICENSE"
   end
 
   test do

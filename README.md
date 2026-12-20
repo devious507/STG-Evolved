@@ -8,13 +8,13 @@ STG Evolved is inspired by the original STG (SNMP Traffic Grapher), a freeware W
 
 Sometimes a network administrator needs to see what is happening on an interface **right now**, without configuring a monitoring server or waiting for the next scheduled sample.
 
-STG Evolved will be a quick, interactive diagnostic tool that complements existing monitoring systems such as MRTG, LibreNMS and Grafana.
+STG Evolved is a quick, interactive diagnostic tool that complements existing monitoring systems such as MRTG, LibreNMS and Grafana.
 
 ## Project status
 
-**Planning / pre-implementation.** No executable is available yet. The application will use Qt 6.12, C++ and Net-SNMP.
+**macOS preview available.** [Version 0.1.0-preview.1](https://github.com/devious507/STG-Evolved/releases/tag/v0.1.0-preview.1) runs on Apple Silicon Macs and is distributed through Homebrew. Windows has not yet been validated for this preview. Installation and launch have been tested on the maintainer's Mac; a clean-machine installation and other macOS versions have not yet been verified.
 
-The project will build with CMake 3.25 or later, using Ninja as the default generator and C++17 as its language baseline. Native toolchains are Xcode 16 or later with the macOS 15 SDK on macOS, and MSVC 2022 on Windows.
+The application uses Qt 6.12, C++ and Net-SNMP. It builds with CMake 3.25 or later, using Ninja as the default generator and C++17 as its language baseline. Native toolchain targets are Xcode 16 or later with the macOS 15 SDK on macOS, and MSVC 2022 on Windows.
 
 ## Target platforms
 
@@ -26,27 +26,33 @@ The project will build with CMake 3.25 or later, using Ninja as the default gene
 | Linux | x86-64 | Desirable |
 | Linux | ARM64 | Desirable |
 
-The application will use Qt 6, C++ and Qt Widgets with a common codebase. Its live graph will be a project-owned `QPainter` renderer. Only Qt modules with terms compatible with GPL-3.0-or-later may be adopted.
+The application uses Qt Widgets with a common codebase and a project-owned `QPainter` graph renderer. Only Qt modules with terms compatible with GPL-3.0-or-later may be adopted.
 
 macOS support tracks Homebrew's fully supported Apple Silicon macOS versions. When Homebrew moves a macOS version out of full support, that version is deprecated for STG Evolved; it may still work but is no longer a supported target. Intel Macs are not supported. Toolkit and dependency compatibility and actual test coverage must still be verified for each release.
 
 ## Distribution
 
-The macOS release will use a source-built Homebrew formula, with Homebrew managing the required libraries. Users will need Homebrew and Apple's command-line developer tools; a signed and notarized DMG is not required. The [formula template and release prerequisites](packaging/homebrew/README.md) are not yet a published or validated package. Windows retains the planned portable `.zip` containing Authenticode-signed executables and privately bundled dependencies, with a published SHA-256 checksum and detached project signature. Normal monitoring requires no elevated privileges or background service. A per-user Windows installer may be evaluated later as an optional convenience.
+Install the macOS preview on Apple Silicon using [Homebrew](https://brew.sh/) and Apple's command-line developer tools:
 
-## Planned capabilities
+```sh
+brew install devious507/tap/stg-evolved
+stg_evolved
+```
+
+Homebrew builds the application from source and manages its dependencies. Run `stg_evolved --help` for command-line options. The current preview requires Qt 6.12; a future Homebrew Qt upgrade outside that series may require an update. See the [Homebrew packaging notes](packaging/homebrew/README.md) for testing and release details.
+
+Windows distribution remains planned as a portable `.zip` containing signed executables and privately bundled dependencies. Normal monitoring requires no elevated privileges or background service.
+
+## Preview capabilities
 
 - Live scrolling graph with two configurable data series by default.
 - Read-only SNMPv1 and SNMPv2c polling, including 64-bit counters where supported by the protocol.
-- Counter-rate and absolute gauge measurements.
-- Adjustable polling interval, request timeout, graph direction and scale.
-- Current, average and maximum measurements; traffic in bits or bytes per second.
+- Configurable counter OIDs, polling interval and request timeout.
+- Interface discovery and selection, with counter OIDs and credible-rate limits populated when available.
+- Current, minimum, average and maximum rates, with bits/s or bytes/s display.
 - Device uptime-aware rate calculations and explicit indication of missing data.
-- Portable, user-managed configuration files.
-- Optional CSV logging and log rotation.
-- Independent monitoring sessions in separate windows, with no required background service.
 
-Additional series, SNMPv3, IPv6, interface discovery, dark mode and legacy configuration import are candidates for later development. The architecture should accommodate more than two series without complicating the default experience.
+Planned capabilities include gauge measurements, graph direction and fixed scale, portable configuration files, CSV logging and multiple monitoring windows. Additional series, SNMPv3, IPv6 and legacy configuration import are candidates for later development. The architecture should accommodate more than two series without complicating the default experience.
 
 ## Design principles
 
@@ -63,7 +69,7 @@ Network-wide discovery, centralized monitoring, historical databases, alerting e
 
 ## Development
 
-Development is planned with Codex. Review requirements and engineering conventions are documented in [CODEX.md](CODEX.md), with [AGENTS.md](AGENTS.md) as the repository's agent entry point.
+Review requirements and engineering conventions are documented in [CODEX.md](CODEX.md), with [AGENTS.md](AGENTS.md) as the repository's agent entry point.
 
 - [Functional requirements](docs/REQUIREMENTS.md)
 - [Architecture and technical decisions](docs/ARCHITECTURE.md)
@@ -76,9 +82,9 @@ Development is planned with Codex. Review requirements and engineering conventio
 
 ## License
 
-STG Evolved is intended to be licensed under the GNU General Public License, version 3 or later (GPL-3.0-or-later). This preserves recipients' rights to use, study, modify and redistribute the application, including modified versions.
+STG Evolved is licensed under the [GNU General Public License, version 3 or later](LICENSE) (GPL-3.0-or-later). This preserves recipients' rights to use, study, modify and redistribute the application, including modified versions.
 
-Before dependencies are adopted or releases are distributed, their exact licenses, notices and compatibility with GPL-3.0-or-later must be reviewed. A license notice file and source-file identifiers will be added with the first approved implementation change.
+Homebrew installs Qt, Net-SNMP and OpenSSL separately; their distributions provide their respective license notices and source information. Dependency licensing and notices should be reviewed when release dependencies change.
 
 ## Acknowledgments
 
