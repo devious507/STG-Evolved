@@ -6,7 +6,7 @@ These are proposed milestones, not release dates.
 
 - Review this project scope and agent workflow with the maintainer.
 - Complete the Net-SNMP feasibility check for Qt 6/C++, GPL-3.0-or-later and the required platforms.
-- Verify Qt 6.8, CMake 3.21+ and Net-SNMP packaging on the required platforms and architectures.
+- Verify Qt 6.12, CMake 3.25+ and Net-SNMP packaging on the required platforms and architectures.
 - Complete the remaining design, packaging, test-strategy and measurement-semantics details.
 - After an approved public remote repository exists, add cost-conscious CI for native build/test checks; run packaging and clean-machine validation only for release candidates.
 - Review requirements and approved design before writing application code.

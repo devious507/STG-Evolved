@@ -12,15 +12,15 @@ STG Evolved will be a quick, interactive diagnostic tool that complements existi
 
 ## Project status
 
-**Planning / pre-implementation.** No executable is available yet. The application will use Qt 6.8, C++ and Net-SNMP.
+**Planning / pre-implementation.** No executable is available yet. The application will use Qt 6.12, C++ and Net-SNMP.
 
-The project will build with CMake 3.21 or later, using Ninja as the default generator and C++17 as its language baseline. Native toolchains are Xcode/Apple Clang on macOS and MSVC 2022 on Windows.
+The project will build with CMake 3.25 or later, using Ninja as the default generator and C++17 as its language baseline. Native toolchains are Xcode 16 or later with the macOS 15 SDK on macOS, and MSVC 2022 on Windows.
 
 ## Target platforms
 
 | Platform | Architecture | Priority |
 | --- | --- | --- |
-| macOS 12 or later | Universal application (Apple Silicon and Intel) | Required |
+| macOS 14.4 or later | Universal application (Apple Silicon and Intel) | Required |
 | Windows 10 version 22H2 or later; Windows 11 | x86-64 | Required |
 | Windows | ARM64 | Desirable |
 | Linux | x86-64 | Desirable |

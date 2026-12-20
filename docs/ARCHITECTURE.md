@@ -49,7 +49,7 @@ Before implementation, complete a feasibility check demonstrating a single reque
 
 ## Build baseline
 
-Use Qt 6.8, CMake 3.21 or later as the sole supported build system, Ninja as the default local and CI generator, and C++17 as the minimum language standard. Use Xcode/Apple Clang on macOS and MSVC 2022 on Windows, for local builds and CI. macOS artifacts are universal `arm64`/`x86_64`; Windows artifacts are x86-64. Use Qt's target-based CMake API and `qt_standard_project_setup()`; do not maintain qmake project files. Upgrade Qt only through an explicit dependency-review change.
+Use Qt 6.12, CMake 3.25 or later as the sole supported build system, Ninja as the default local and CI generator, and C++17 as the minimum language standard. Use Xcode 16 or later with the macOS 15 SDK on macOS and MSVC 2022 on Windows, for local builds and CI. macOS artifacts target macOS 14.4 or later and are universal `arm64`/`x86_64`; Windows artifacts are x86-64. Use Qt's target-based CMake API and `qt_standard_project_setup()`; do not maintain qmake project files. Upgrade Qt only through an explicit dependency-review change.
 
 Dynamically link Qt and Net-SNMP and bundle their exact runtime libraries privately inside the macOS application bundle or beside the Windows executable. Do not require system-installed runtimes or services. Ship applicable license notices and corresponding-source information, and verify every bundled native macOS binary is universal `arm64`/`x86_64`.
 
@@ -75,13 +75,13 @@ CI is deferred until an approved public remote repository exists. At that point,
 | 2026-12-18 | Codex-assisted development with documented review practices | Agreed direction; review details proposed |
 | 2026-12-18 | No mandatory infrastructure; real-time diagnostics remain the focus | Agreed direction |
 | 2026-12-18 | GPL-3.0-or-later is the intended project license | Maintainer-approved; dependency compatibility review required before adoption or release |
-| 2026-12-18 | macOS 12+ universal and Windows 10 22H2+/Windows 11 x86-64 are required deployment floors | Maintainer-approved; test independently of the build-host OS and verify toolkit/dependency support |
+| 2026-12-18 | macOS 14.4+ universal and Windows 10 22H2+/Windows 11 x86-64 are required deployment floors | Maintainer-approved; Qt 6.12 supports `arm64` and `x86_64`; test independently of the build-host OS and verify toolkit/dependency support |
 | 2026-12-18 | Initial releases use a signed/notarized macOS DMG and signed portable Windows ZIP | No installer or elevation required; a per-user Windows installer may be evaluated later |
 | 2026-12-18 | Qt 6 and modern C++ are the desktop stack | Maintainer-approved; use only GPL-3.0-or-later-compatible Qt modules and keep core logic independent of Qt UI classes where practical |
 | 2026-12-18 | Live graph uses an original, MRTG-inspired aesthetic | Preserve the functional visual language without copying STG or MRTG artwork, screenshots, source or exact UI layout |
 | 2026-12-18 | Net-SNMP is the SNMP protocol dependency | Maintainer-approved; isolate it behind a project-owned adapter and complete cancellation, precision, licensing and packaging feasibility checks |
 | 2026-12-18 | Live graph uses a project-owned Qt Widgets `QPainter` renderer | Renderer consumes typed bounded history and sample quality only; interactive zoom/pan and image export are deferred |
-| 2026-12-18 | Polling interval accepts integers from 100 ms to 2,000,000,000 ms inclusive | Matches STG's supported range; default remains one second and timeout/overlap policy is separate |
+| 2026-12-18 | Polling interval accepts integers from 100 ms to 2,000,000,000 ms inclusive | Matches STG's supported range; default is 2,000 ms and timeout/overlap policy is separate |
 | 2026-12-18 | Polling permits one in-flight request per session, with no automatic retries or catch-up | Default request timeout is 3,000 ms; an active request at a scheduled tick produces a visible missed-sample event |
 | 2026-12-18 | Request timeout accepts integers from 100 ms to 60,000 ms inclusive | Default is 3,000 ms; it remains independent of the polling interval |
 | 2026-12-18 | Rate elapsed time prefers plausibly increasing device `sysUpTime.0` | Use monotonic local elapsed time only for a positive, plausible duration within an uninterrupted session; malformed/decreasing/implausible timing is invalid |
@@ -98,8 +98,8 @@ CI is deferred until an approved public remote repository exists. At that point,
 | 2026-12-18 | Graph direction defaults to normal with optional reverse presentation | Normal is oldest-left/newest-right; reverse mirrors data and labels without affecting monitoring semantics |
 | 2026-12-18 | One independent monitoring session is hosted per window | Users may create more windows in-process or launch more instances; each window owns its request lifecycle and optional log |
 | 2026-12-18 | CMake, Ninja and C++17 are the build baseline | Use Qt's target-based CMake API; pin the minimum CMake version with the selected Qt 6 release line |
-| 2026-12-18 | Qt 6.8 and CMake 3.21+ are the supported framework/build-tool line | Supports macOS 12+ universal and Windows 10/11 x86-64; Qt upgrades require explicit dependency review |
-| 2026-12-18 | Apple Clang/Xcode and MSVC 2022 are the native compiler toolchains | Use the same toolchain families in CI; verify universal macOS and Windows x86-64 artifacts |
+| 2026-12-18 | Qt 6.12 and CMake 3.25+ are the supported framework/build-tool line | Supports macOS 14.4+ universal and Windows 10/11 x86-64; Qt upgrades require explicit dependency review |
+| 2026-12-18 | Xcode 16+ with the macOS 15 SDK and MSVC 2022 are the native compiler toolchains | The macOS build-host baseline is independent from the macOS 14.4 deployment floor; verify universal macOS and Windows x86-64 artifacts |
 | 2026-12-18 | Qt and Net-SNMP are dynamically linked and bundled privately | No system runtime/service dependency; include license notices/source information and inspect every bundled macOS native binary |
 | 2026-12-18 | Release artifacts use platform-native code signing plus detached archive verification | macOS uses Developer ID signing/notarization/stapling; Windows uses timestamped Authenticode; key custody and automation are deferred to release readiness |
 | 2026-12-18 | CI is deferred until an approved public remote repository exists | Use standard hosted native build/test checks with minimal artifact retention; reserve packaging validation for one or two annual release candidates |
