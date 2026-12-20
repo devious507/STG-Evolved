@@ -23,6 +23,12 @@
 #include <QTextStream>
 #include <QToolButton>
 #include <QVBoxLayout>
+#ifdef Q_OS_MACOS
+#include <QFileInfo>
+#include <QProcess>
+#include <QProcessEnvironment>
+#include <QStandardPaths>
+#endif
 #include <QtConcurrent/QtConcurrentRun>
 #include <algorithm>
 #include <atomic>
@@ -530,6 +536,28 @@ int main(int argc, char** argv) {
     const auto options = parseStartup(args);
     if (!options.ok) { QTextStream(stderr) << options.error << Qt::endl; return 2; }
     if (options.help) { QTextStream(stdout) << usage; return 0; }
+#ifdef Q_OS_MACOS
+    constexpr auto detachedChild = "STG_EVOLVED_DETACHED_CHILD";
+    if (qEnvironmentVariableIsSet(detachedChild)) {
+        qunsetenv(detachedChild);
+    } else {
+        QProcess launcher;
+        QString executable = args.first();
+        if (executable.contains('/')) executable = QFileInfo(executable).absoluteFilePath();
+        else executable = QStandardPaths::findExecutable(executable);
+        if (executable.isEmpty()) { QTextStream(stderr) << "Unable to locate the STG Evolved executable." << Qt::endl; return 1; }
+        launcher.setProgram(executable);
+        launcher.setArguments(args.mid(1));
+        auto environment = QProcessEnvironment::systemEnvironment();
+        environment.insert(detachedChild, "1");
+        launcher.setProcessEnvironment(environment);
+        launcher.setStandardInputFile(QProcess::nullDevice());
+        launcher.setStandardOutputFile(QProcess::nullDevice());
+        launcher.setStandardErrorFile(QProcess::nullDevice());
+        if (!launcher.startDetached()) { QTextStream(stderr) << "Unable to start STG Evolved." << Qt::endl; return 1; }
+        return 0;
+    }
+#endif
     QApplication app(argc, argv); Window window; window.show(); window.applyStartup(options); return app.exec();
 }
 #endif

@@ -69,6 +69,7 @@ CI is deferred until an approved public remote repository exists. At that point,
 
 | Date | Decision | Status |
 | --- | --- | --- |
+| 2026-12-20 | Detach valid macOS GUI launches from the invoking terminal | Validate arguments first; help and argument errors remain synchronous. Start the GUI in a fresh detached process before Qt GUI initialization and preserve startup options. Other platforms retain their existing launch behavior. |
 | 2026-12-18 | Independent implementation inspired by original STG | Agreed |
 | 2026-12-18 | Cross-platform desktop application; Windows and universal macOS required, Linux desirable | Superseded for macOS architecture by the Apple Silicon-only decision below |
 | 2026-12-18 | Two default series; extensible internal design | Agreed |

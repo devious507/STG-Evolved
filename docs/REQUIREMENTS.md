@@ -20,6 +20,7 @@ Status: planning baseline, subject to maintainer review.
 | R12 | The app works on Windows 10 version 22H2 or later and Windows 11, x86-64, and on Apple Silicon macOS versions fully supported by Homebrew. When Homebrew moves a macOS version out of full support, that version is deprecated for STG Evolved; continued operation is not guaranteed. Intel Macs are unsupported. Normal monitoring needs no elevated privilege, cloud account or service. |
 | R13 | Core monitoring behavior is consistent across required platforms and GUI interaction remains responsive. |
 | R14 | Initial macOS distribution uses a source-built Homebrew formula on Apple Silicon, with declared Homebrew-managed dependencies and a verified source archive checksum; a signed and notarized DMG is not required. Windows distribution uses a portable `.zip` containing Authenticode-signed executables and privately bundled Qt and Net-SNMP dependencies, with a published SHA-256 checksum and detached project signature. A Windows installer is not required. Applicable license notices and source information accompany distribution. |
+| R15 | On macOS, valid command-line GUI launches return control to the terminal promptly and continue running independently, with or without startup options. Help and invalid command-line arguments report synchronously in the terminal. |
 
 ## Planned defaults to review
 

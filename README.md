@@ -41,6 +41,8 @@ stg_evolved
 
 Homebrew builds the application from source and manages its dependencies. Run `stg_evolved --help` for command-line options. The current preview requires Qt 6.12; a future Homebrew Qt upgrade outside that series may require an update. See the [Homebrew packaging notes](packaging/homebrew/README.md) for testing and release details.
 
+On macOS, a normal launch returns the terminal prompt while the window continues running. Command-line help and argument errors are displayed in the terminal before the application starts.
+
 Windows distribution remains planned as a portable `.zip` containing signed executables and privately bundled dependencies. Normal monitoring requires no elevated privileges or background service.
 
 ## Preview capabilities
