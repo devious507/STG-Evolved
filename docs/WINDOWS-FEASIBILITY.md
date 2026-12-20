@@ -1,6 +1,6 @@
 # Windows feasibility build
 
-This is a development build procedure, not a packaged release. The Conan and Windows-specific build changes have not yet been compiled or tested on Windows. Windows x86-64, Visual C++ 2022, CMake 3.25+, Ninja, Qt 6.12, and Conan 2 are expected. Use a Qt build matching the MSVC x64 compiler and a Release Conan profile with the dynamic MSVC runtime.
+This is a development build procedure, not a packaged release. The feasibility branch built and opened on the maintainer's Windows 11 x86-64 PC; seven automated suites passed and simulator-dependent tests were not run. Windows x86-64, Visual C++ 2022, CMake 3.25+, Ninja, Qt 6.12, and Conan 2 are expected. Use a Qt build matching the MSVC x64 compiler and a Release Conan profile with the dynamic MSVC runtime.
 
 The test setup used for this investigation installs Qt 6.12.1 under `%USERPROFILE%\stg-windows\Qt` and Conan generators under `%USERPROFILE%\stg-windows\conan-ninja`. Conan's `net-snmp/5.9.5.2` is installed as a shared library with its transitive dependencies. `CMakeDeps`, `CMakeToolchain`, and `VirtualRunEnv` are enabled. The generated Conan target is `net-snmp::net-snmp`. Generate the toolchain with `-c tools.cmake.cmaketoolchain:generator=Ninja`; Conan's default Visual Studio generator settings are incompatible with a Ninja configuration.
 
@@ -18,3 +18,15 @@ ctest --test-dir build-windows-ninja --output-on-failure
 The Conan Net-SNMP package provides a library rather than an `snmpd` simulator. Without an independently installed simulator, CMake disables the standalone SNMP integration test and the two simulator-dependent window test cases report skips. Other tests still run; do not treat those skipped checks as passed. With a compatible `snmpd`, provide its absolute path through `-DNETSNMPD_EXECUTABLE=...` and verify that its configuration is supported before interpreting simulator tests.
 
 After a successful build, run `build-windows-ninja\stg_evolved.exe` from the same prompt to check the window. Runtime network polling, simulator testing, clean-machine deployment, and Windows release packaging remain separate validation steps. Do not record a Windows result until it has actually been observed.
+
+## Portable test folder
+
+From the same x64 Native Tools prompt, after building successfully, create a **new** test folder with:
+
+```cmd
+"%USERPROFILE%\stg-windows\.venv\Scripts\python.exe" tools\prepare_windows_test.py --build build-windows-ninja --conan "%USERPROFILE%\stg-windows\conan-ninja" --qt "%USERPROFILE%\stg-windows\Qt\6.12.1\msvc2022_64" --output "%USERPROFILE%\stg-windows\stg-portable-test"
+```
+
+The helper refuses to overwrite an existing destination. It gathers DLLs from the Conan package directories recorded in the build metadata, uses Qt's `windeployqt` for Qt libraries and plugins, copies available dependency notices, and checks imported DLLs with `dumpbin`. If it fails, the incomplete folder remains for inspection; choose a new output path before retrying.
+
+Copy the entire folder to the target PC and launch `stg_evolved.exe` from that folder. The target may need the [Microsoft Visual C++ x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist). The helper does not install it or make registry changes. Static import inspection cannot discover every dynamically loaded component, so test on a machine without the development tools and verify live SNMP polling and interface discovery. This is an unsigned feasibility build, not a verified clean-machine or release package.
