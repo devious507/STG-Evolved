@@ -27,7 +27,7 @@ These are proposed milestones, not release dates.
 ## 3 — Initial release readiness
 
 - Validate feature acceptance and clean-machine packaging on required targets.
-- Verify universal macOS output and native Windows x86-64 operation.
+- Verify Apple Silicon macOS output on Homebrew-fully-supported macOS versions and native Windows x86-64 operation.
 - Finish user documentation, GPL-3.0-or-later notices, dependency attributions and distribution policy.
 - Conduct independent review and obtain maintainer release approval.
 

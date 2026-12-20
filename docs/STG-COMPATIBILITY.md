@@ -17,7 +17,7 @@ The goal is comparable diagnostic capability rather than exact visual or binary 
 | CSV logging and time-based rotation | Retain equivalent capability; new schema without community strings |
 | Saved .stg settings | New portable profile format; legacy import optional after format/credential review |
 | Multiple instances | Independent sessions, windows or processes |
-| Standalone Windows utility | Portable desktop application for Windows and universal macOS; Linux desired |
+| Standalone Windows utility | Portable desktop application for Windows and Apple Silicon macOS; Linux desired |
 
 ## Intentional departures
 

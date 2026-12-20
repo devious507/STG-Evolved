@@ -20,7 +20,7 @@ The project will build with CMake 3.25 or later, using Ninja as the default gene
 
 | Platform | Architecture | Priority |
 | --- | --- | --- |
-| macOS 14.4 or later | Universal application (Apple Silicon and Intel) | Required |
+| Homebrew fully supported macOS versions | Apple Silicon (arm64) | Required |
 | Windows 10 version 22H2 or later; Windows 11 | x86-64 | Required |
 | Windows | ARM64 | Desirable |
 | Linux | x86-64 | Desirable |
@@ -28,11 +28,11 @@ The project will build with CMake 3.25 or later, using Ninja as the default gene
 
 The application will use Qt 6, C++ and Qt Widgets with a common codebase. Its live graph will be a project-owned `QPainter` renderer. Only Qt modules with terms compatible with GPL-3.0-or-later may be adopted.
 
-The supported application deployment floors are independent from the newer macOS and Windows versions required to run current build tools. The selected toolkit and all bundled dependencies must support these deployment floors.
+macOS support tracks Homebrew's fully supported Apple Silicon macOS versions. When Homebrew moves a macOS version out of full support, that version is deprecated for STG Evolved; it may still work but is no longer a supported target. Intel Macs are not supported. Toolkit and dependency compatibility and actual test coverage must still be verified for each release.
 
 ## Distribution
 
-Initial releases will use a Developer ID-signed and notarized universal macOS `.dmg` containing the application bundle, and a portable Windows `.zip` containing Authenticode-signed executables and dependencies. Release archives will have published SHA-256 checksums and detached project signatures. Qt and Net-SNMP runtime libraries are dynamically linked and bundled privately; no system-installed runtime or service is required. Neither format requires an installer or elevated privileges for normal monitoring. A per-user Windows installer may be evaluated later as an optional convenience.
+The existing release plan calls for a Developer ID-signed and notarized Apple Silicon macOS `.dmg` containing the application bundle, and a portable Windows `.zip` containing Authenticode-signed executables and dependencies. Release archives will have published SHA-256 checksums and detached project signatures. Qt and Net-SNMP runtime libraries are dynamically linked and bundled privately; no system-installed runtime or service is required. A Homebrew formula is being considered as an alternative macOS distribution approach; it has not yet replaced this plan. Neither planned format requires an installer or elevated privileges for normal monitoring. A per-user Windows installer may be evaluated later as an optional convenience.
 
 ## Planned capabilities
 

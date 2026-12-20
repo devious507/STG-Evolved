@@ -45,24 +45,24 @@ Complete the selected Net-SNMP feasibility check for v1/v2c, Counter64 correctne
 
 Use Net-SNMP behind a project-owned C++ transport adapter. The adapter must provide typed read-only SNMPv1/v2c results, request identity and safe cancellation/close behavior without exposing Net-SNMP types to polling, measurement or UI layers.
 
-Before implementation, complete a feasibility check demonstrating a single request for both measurement OIDs and `sysUpTime.0`, exact Counter32/Counter64 representation, bounded timeout/retry behavior, safe cancellation, GPL-3.0-or-later compatibility and required notices, and universal macOS plus Windows x86-64 packaging.
+Before implementation, complete a feasibility check demonstrating a single request for both measurement OIDs and `sysUpTime.0`, exact Counter32/Counter64 representation, bounded timeout/retry behavior, safe cancellation, GPL-3.0-or-later compatibility and required notices, and Apple Silicon macOS plus Windows x86-64 packaging.
 
 ## Build baseline
 
-Use Qt 6.12, CMake 3.25 or later as the sole supported build system, Ninja as the default local and CI generator, and C++17 as the minimum language standard. Use Xcode 16 or later with the macOS 15 SDK on macOS and MSVC 2022 on Windows, for local builds and CI. macOS artifacts target macOS 14.4 or later and are universal `arm64`/`x86_64`; Windows artifacts are x86-64. Use Qt's target-based CMake API and `qt_standard_project_setup()`; do not maintain qmake project files. Upgrade Qt only through an explicit dependency-review change.
+Use Qt 6.12, CMake 3.25 or later as the sole supported build system, Ninja as the default local and CI generator, and C++17 as the minimum language standard. Use Xcode 16 or later with the macOS 15 SDK on macOS and MSVC 2022 on Windows, for local builds and CI. macOS targets Apple Silicon (`arm64`) on macOS versions fully supported by Homebrew; a version is deprecated for STG Evolved when it leaves Homebrew's full support. Intel Macs are unsupported. Verify the toolkit, dependencies and actual testing separately for each release. Windows artifacts are x86-64. Use Qt's target-based CMake API and `qt_standard_project_setup()`; do not maintain qmake project files. Upgrade Qt only through an explicit dependency-review change.
 
-Dynamically link Qt and Net-SNMP and bundle their exact runtime libraries privately inside the macOS application bundle or beside the Windows executable. Do not require system-installed runtimes or services. Ship applicable license notices and corresponding-source information, and verify every bundled native macOS binary is universal `arm64`/`x86_64`.
+Dynamically link Qt and Net-SNMP and bundle their exact runtime libraries privately inside the macOS application bundle or beside the Windows executable under the existing distribution plan. Do not require system-installed runtimes or services under that plan. Ship applicable license notices and corresponding-source information, and verify every bundled native macOS binary supports `arm64` and the supported macOS targets. A Homebrew formula is being considered separately and has not yet replaced this distribution plan.
 
 Release artifacts use Developer ID signing, notarization and stapling on macOS. On Windows, Authenticode-sign the executable and every bundled DLL with timestamped signatures before placing them in the portable ZIP. Publish SHA-256 checksums and detached project signatures for release archives. Certificate acquisition, signing-key custody and release automation are release-readiness work, not prerequisites for developer builds.
 
-CI is deferred until an approved public remote repository exists. At that point, use standard hosted CI for native macOS and Windows build/test checks on proposed changes, with minimal artifact retention. Run clean-machine packaging, universal-binary inspection and release validation only for release candidates; the expected cadence is no more than one or two releases per year. Do not place signing keys in ordinary CI.
+CI is deferred until an approved public remote repository exists. At that point, use standard hosted CI for native macOS and Windows build/test checks on proposed changes, with minimal artifact retention. Run clean-machine packaging, native-binary inspection and release validation only for release candidates; the expected cadence is no more than one or two releases per year. Do not place signing keys in ordinary CI.
 
 ## Design gates
 
 1. Establish the supported platform/build matrix and evaluate the selected Qt 6 modules and Net-SNMP against it.
 2. Verify the selected stack is compatible with GPL-3.0-or-later.
 3. Review component boundaries, sampling and measurement semantics.
-4. Review test and packaging approach (including universal macOS dependency slices).
+4. Review test and packaging approach (including Apple Silicon macOS dependency compatibility).
 5. Produce a small feasibility prototype only after the design gate and maintainer approval.
 
 ## Decision log
@@ -70,12 +70,13 @@ CI is deferred until an approved public remote repository exists. At that point,
 | Date | Decision | Status |
 | --- | --- | --- |
 | 2026-12-18 | Independent implementation inspired by original STG | Agreed |
-| 2026-12-18 | Cross-platform desktop application; Windows and universal macOS required, Linux desirable | Agreed |
+| 2026-12-18 | Cross-platform desktop application; Windows and universal macOS required, Linux desirable | Superseded for macOS architecture by the Apple Silicon-only decision below |
 | 2026-12-18 | Two default series; extensible internal design | Agreed |
 | 2026-12-18 | Codex-assisted development with documented review practices | Agreed direction; review details proposed |
 | 2026-12-18 | No mandatory infrastructure; real-time diagnostics remain the focus | Agreed direction |
 | 2026-12-18 | GPL-3.0-or-later is the intended project license | Maintainer-approved; dependency compatibility review required before adoption or release |
-| 2026-12-18 | macOS 14.4+ universal and Windows 10 22H2+/Windows 11 x86-64 are required deployment floors | Maintainer-approved; Qt 6.12 supports `arm64` and `x86_64`; test independently of the build-host OS and verify toolkit/dependency support |
+| 2026-12-18 | macOS 14.4+ universal and Windows 10 22H2+/Windows 11 x86-64 are required deployment floors | macOS portion superseded by the Apple Silicon and Homebrew support policy below; Windows target remains |
+| 2026-12-18 | macOS supports Apple Silicon only and tracks Homebrew's fully supported macOS versions | Maintainer-approved; versions leaving full support become deprecated, not necessarily nonfunctional. Intel Macs are unsupported; verify actual dependencies and release tests. |
 | 2026-12-18 | Initial releases use a signed/notarized macOS DMG and signed portable Windows ZIP | No installer or elevation required; a per-user Windows installer may be evaluated later |
 | 2026-12-18 | Qt 6 and modern C++ are the desktop stack | Maintainer-approved; use only GPL-3.0-or-later-compatible Qt modules and keep core logic independent of Qt UI classes where practical |
 | 2026-12-18 | Live graph uses an original, MRTG-inspired aesthetic | Preserve the functional visual language without copying STG or MRTG artwork, screenshots, source or exact UI layout |
@@ -98,8 +99,8 @@ CI is deferred until an approved public remote repository exists. At that point,
 | 2026-12-18 | Graph direction defaults to normal with optional reverse presentation | Normal is oldest-left/newest-right; reverse mirrors data and labels without affecting monitoring semantics |
 | 2026-12-18 | One independent monitoring session is hosted per window | Users may create more windows in-process or launch more instances; each window owns its request lifecycle and optional log |
 | 2026-12-18 | CMake, Ninja and C++17 are the build baseline | Use Qt's target-based CMake API; pin the minimum CMake version with the selected Qt 6 release line |
-| 2026-12-18 | Qt 6.12 and CMake 3.25+ are the supported framework/build-tool line | Supports macOS 14.4+ universal and Windows 10/11 x86-64; Qt upgrades require explicit dependency review |
-| 2026-12-18 | Xcode 16+ with the macOS 15 SDK and MSVC 2022 are the native compiler toolchains | The macOS build-host baseline is independent from the macOS 14.4 deployment floor; verify universal macOS and Windows x86-64 artifacts |
+| 2026-12-18 | Qt 6.12 and CMake 3.25+ are the supported framework/build-tool line | Verify support for the current Apple Silicon macOS policy and Windows 10/11 x86-64; Qt upgrades require explicit dependency review |
+| 2026-12-18 | Xcode 16+ with the macOS 15 SDK and MSVC 2022 are the native compiler toolchains | Verify Apple Silicon macOS and Windows x86-64 artifacts against their current targets |
 | 2026-12-18 | Qt and Net-SNMP are dynamically linked and bundled privately | No system runtime/service dependency; include license notices/source information and inspect every bundled macOS native binary |
 | 2026-12-18 | Release artifacts use platform-native code signing plus detached archive verification | macOS uses Developer ID signing/notarization/stapling; Windows uses timestamped Authenticode; key custody and automation are deferred to release readiness |
 | 2026-12-18 | CI is deferred until an approved public remote repository exists | Use standard hosted native build/test checks with minimal artifact retention; reserve packaging validation for one or two annual release candidates |
