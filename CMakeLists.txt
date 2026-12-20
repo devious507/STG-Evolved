@@ -11,6 +11,11 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+if(WIN32)
+    # Windows' min/max macros conflict with std::min and std::max.
+    add_compile_definitions(NOMINMAX)
+endif()
+
 find_package(Qt6 6.12...<6.13 REQUIRED COMPONENTS Core Test Widgets Concurrent)
 qt_standard_project_setup()
 

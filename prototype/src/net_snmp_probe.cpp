@@ -4,6 +4,10 @@
 #include <net-snmp/net-snmp-config.h>
 #include <net-snmp/net-snmp-includes.h>
 
+#if defined(_WIN32) && (defined(min) || defined(max))
+#error "Windows min/max macros must be disabled"
+#endif
+
 #include <algorithm>
 #include <array>
 #include <chrono>
