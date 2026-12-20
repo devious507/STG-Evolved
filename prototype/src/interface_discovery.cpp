@@ -5,7 +5,9 @@
 #include <algorithm>
 #include <chrono>
 #include <map>
+#ifndef _WIN32
 #include <sys/select.h>
+#endif
 
 namespace stg::feasibility {
 std::optional<double> interfaceSpeed(std::optional<std::uint32_t> high_mbps,
@@ -60,7 +62,8 @@ bool getValue(void* session, int command, const std::vector<oid>& name, Reply& r
         snmp_sess_select_info(session, &maxFd, &fds, &timeout, &block);
         auto wait = block ? std::chrono::microseconds(50000) :
             std::min(std::chrono::microseconds(50000), std::chrono::seconds(timeout.tv_sec) + std::chrono::microseconds(timeout.tv_usec));
-        timeval tv{static_cast<time_t>(wait.count() / 1000000), static_cast<suseconds_t>(wait.count() % 1000000)};
+        timeval tv{static_cast<decltype(timeval{}.tv_sec)>(wait.count() / 1000000),
+                   static_cast<decltype(timeval{}.tv_usec)>(wait.count() % 1000000)};
         int ready = select(maxFd, &fds, nullptr, nullptr, &tv);
         if (ready > 0) snmp_sess_read(session, &fds);
         else if (ready == 0) snmp_sess_timeout(session);

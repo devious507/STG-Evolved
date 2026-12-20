@@ -8,7 +8,9 @@
 #include <array>
 #include <chrono>
 #include <cstring>
+#ifndef _WIN32
 #include <sys/select.h>
+#endif
 #include <vector>
 
 namespace stg::feasibility {
@@ -158,8 +160,8 @@ ProbeResult NetSnmpProbe::get(const ProbeRequest& request, const std::atomic_boo
         const auto library_wait = block ? cancellation_wait :
             std::chrono::seconds(timeout.tv_sec) + std::chrono::microseconds(timeout.tv_usec);
         const auto wait = std::min(library_wait, cancellation_wait);
-        timeval selected_timeout{static_cast<time_t>(std::chrono::duration_cast<std::chrono::seconds>(wait).count()),
-                                 static_cast<suseconds_t>(wait.count() % 1'000'000)};
+        timeval selected_timeout{static_cast<decltype(timeval{}.tv_sec)>(std::chrono::duration_cast<std::chrono::seconds>(wait).count()),
+                                 static_cast<decltype(timeval{}.tv_usec)>(wait.count() % 1'000'000)};
         const int ready = select(max_fd, &read_fds, nullptr, nullptr, &selected_timeout);
         if (ready > 0) {
             snmp_sess_read(handle, &read_fds);

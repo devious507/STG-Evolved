@@ -14,36 +14,34 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(Qt6 6.12...<6.13 REQUIRED COMPONENTS Core Test Widgets Concurrent)
 qt_standard_project_setup()
 
-set(NETSNMP_ROOT "" CACHE PATH "Net-SNMP installation prefix")
-set(_netsnmp_hints ${NETSNMP_ROOT})
-if(APPLE)
-    list(APPEND _netsnmp_hints /opt/homebrew/opt/net-snmp /usr/local/opt/net-snmp)
+if(WIN32)
+    # Conan's imported target supplies Net-SNMP and its transitive dependencies.
+    find_package(net-snmp CONFIG REQUIRED)
+    set(STG_SNMP_LIBRARIES net-snmp::net-snmp ws2_32)
+    find_program(NETSNMPD_EXECUTABLE NAMES snmpd)
+else()
+    set(NETSNMP_ROOT "" CACHE PATH "Net-SNMP installation prefix")
+    set(_netsnmp_hints ${NETSNMP_ROOT})
+    if(APPLE)
+        list(APPEND _netsnmp_hints /opt/homebrew/opt/net-snmp /usr/local/opt/net-snmp)
+    endif()
+    find_path(NETSNMP_INCLUDE_DIR NAMES net-snmp/net-snmp-config.h
+        HINTS ${_netsnmp_hints} PATH_SUFFIXES include NO_DEFAULT_PATH)
+    find_library(NETSNMP_LIBRARY NAMES netsnmp
+        HINTS ${_netsnmp_hints} PATH_SUFFIXES lib NO_DEFAULT_PATH)
+    find_program(NETSNMPD_EXECUTABLE NAMES snmpd
+        HINTS ${_netsnmp_hints} PATH_SUFFIXES sbin NO_DEFAULT_PATH)
+    find_package(OpenSSL REQUIRED COMPONENTS Crypto)
+    if(NOT NETSNMP_INCLUDE_DIR OR NOT NETSNMP_LIBRARY)
+        message(FATAL_ERROR "Net-SNMP headers and libnetsnmp are required for the feasibility prototype.")
+    endif()
+    set(STG_SNMP_LIBRARIES ${NETSNMP_LIBRARY} OpenSSL::Crypto)
 endif()
-
-find_path(NETSNMP_INCLUDE_DIR
-    NAMES net-snmp/net-snmp-config.h
-    HINTS ${_netsnmp_hints}
-    PATH_SUFFIXES include
-    NO_DEFAULT_PATH
-)
-find_library(NETSNMP_LIBRARY
-    NAMES netsnmp
-    HINTS ${_netsnmp_hints}
-    PATH_SUFFIXES lib
-    NO_DEFAULT_PATH
-)
-find_program(NETSNMPD_EXECUTABLE NAMES snmpd
-    HINTS ${_netsnmp_hints}
-    PATH_SUFFIXES sbin
-    NO_DEFAULT_PATH
-)
-
-# Net-SNMP's public headers include OpenSSL declarations on the supported
-# Homebrew build. Find it explicitly instead of relying on host include paths.
-find_package(OpenSSL REQUIRED COMPONENTS Crypto)
-
-if(NOT NETSNMP_INCLUDE_DIR OR NOT NETSNMP_LIBRARY)
-    message(FATAL_ERROR "Net-SNMP headers and libnetsnmp are required for the feasibility prototype.")
+if(NETSNMPD_EXECUTABLE)
+    file(TO_CMAKE_PATH "${NETSNMPD_EXECUTABLE}" STG_SNMPD_PATH)
+else()
+    set(STG_SNMPD_PATH "")
+    message(STATUS "snmpd not found: simulator-dependent tests will be skipped")
 endif()
 
 add_library(stg_snmp_probe
@@ -55,7 +53,7 @@ target_include_directories(stg_snmp_probe
     PUBLIC prototype/include
     PRIVATE ${NETSNMP_INCLUDE_DIR}
 )
-target_link_libraries(stg_snmp_probe PUBLIC ${NETSNMP_LIBRARY} OpenSSL::Crypto)
+target_link_libraries(stg_snmp_probe PUBLIC ${STG_SNMP_LIBRARIES})
 target_compile_features(stg_snmp_probe PUBLIC cxx_std_17)
 
 qt_add_executable(stg_feasibility_probe
@@ -79,19 +77,21 @@ qt_add_executable(stg_cancellation_tests
 target_link_libraries(stg_cancellation_tests PRIVATE Qt6::Test stg_snmp_probe)
 add_test(NAME stg_cancellation_tests COMMAND stg_cancellation_tests)
 
-qt_add_executable(stg_snmp_integration_tests
-    prototype/tests/test_snmp_integration.cpp
-)
-target_compile_definitions(stg_snmp_integration_tests PRIVATE
-    STG_SNMPD_EXECUTABLE="$<SHELL_PATH:${NETSNMPD_EXECUTABLE}>"
-    STG_SNMPD_CONFIG="$<SHELL_PATH:${CMAKE_CURRENT_SOURCE_DIR}/prototype/fixtures/snmpd.conf>"
-)
-target_link_libraries(stg_snmp_integration_tests PRIVATE Qt6::Test Qt6::Core stg_snmp_probe)
-add_test(NAME stg_snmp_integration_tests COMMAND stg_snmp_integration_tests)
+if(NETSNMPD_EXECUTABLE)
+    qt_add_executable(stg_snmp_integration_tests prototype/tests/test_snmp_integration.cpp)
+    target_compile_definitions(stg_snmp_integration_tests PRIVATE
+        STG_SNMPD_EXECUTABLE="${STG_SNMPD_PATH}"
+        STG_SNMPD_CONFIG="${CMAKE_CURRENT_SOURCE_DIR}/prototype/fixtures/snmpd.conf")
+    target_link_libraries(stg_snmp_integration_tests PRIVATE Qt6::Test Qt6::Core stg_snmp_probe)
+    add_test(NAME stg_snmp_integration_tests COMMAND stg_snmp_integration_tests)
+else()
+    add_test(NAME stg_snmp_integration_tests COMMAND ${CMAKE_COMMAND} -E echo "snmpd is not available")
+    set_tests_properties(stg_snmp_integration_tests PROPERTIES DISABLED TRUE)
+endif()
 
 qt_add_executable(stg_response_oid_tests prototype/tests/test_response_oid.cpp)
 target_include_directories(stg_response_oid_tests PRIVATE prototype/include ${NETSNMP_INCLUDE_DIR})
-target_link_libraries(stg_response_oid_tests PRIVATE Qt6::Test ${NETSNMP_LIBRARY} OpenSSL::Crypto)
+target_link_libraries(stg_response_oid_tests PRIVATE Qt6::Test ${STG_SNMP_LIBRARIES})
 add_test(NAME stg_response_oid_tests COMMAND stg_response_oid_tests)
 
 qt_add_executable(stg_rate_engine_tests prototype/tests/test_rate_engine.cpp)
@@ -105,14 +105,14 @@ add_test(NAME stg_rate_timing_tests COMMAND stg_rate_timing_tests)
 qt_add_executable(stg_window_tests prototype/tests/test_window.cpp)
 target_link_libraries(stg_window_tests PRIVATE Qt6::Test Qt6::Widgets Qt6::Concurrent stg_snmp_probe)
 target_compile_definitions(stg_window_tests PRIVATE
-    STG_SNMPD_EXECUTABLE="$<SHELL_PATH:${NETSNMPD_EXECUTABLE}>"
-    STG_SNMPD_CONFIG="$<SHELL_PATH:${CMAKE_CURRENT_SOURCE_DIR}/prototype/fixtures/snmpd.conf>")
+    STG_SNMPD_EXECUTABLE="${STG_SNMPD_PATH}"
+    STG_SNMPD_CONFIG="${CMAKE_CURRENT_SOURCE_DIR}/prototype/fixtures/snmpd.conf")
 add_test(NAME stg_window_tests COMMAND stg_window_tests)
 set_tests_properties(stg_window_tests PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 qt_add_executable(stg_discovery_tests prototype/tests/test_discovery.cpp)
 target_include_directories(stg_discovery_tests PRIVATE prototype/include ${NETSNMP_INCLUDE_DIR})
-target_link_libraries(stg_discovery_tests PRIVATE Qt6::Test ${NETSNMP_LIBRARY} OpenSSL::Crypto)
+target_link_libraries(stg_discovery_tests PRIVATE Qt6::Test ${STG_SNMP_LIBRARIES})
 add_test(NAME stg_discovery_tests COMMAND stg_discovery_tests)
 
 if(APPLE)

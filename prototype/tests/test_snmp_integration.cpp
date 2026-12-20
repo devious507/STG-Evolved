@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "stg/feasibility/socket_runtime.h"
 #include "stg/feasibility/net_snmp_probe.h"
 
 #include <QProcess>
@@ -8,8 +9,10 @@
 
 class SnmpIntegrationTest final : public QObject {
     Q_OBJECT
+    stg::feasibility::SocketRuntime sockets;
 
 private slots:
+    void initTestCase() { QVERIFY(sockets.ready()); }
     void exact_three_oid_get_and_malformed_value_are_reported() {
         QProcess agent;
         agent.start(STG_SNMPD_EXECUTABLE, {"-f", "-Lo", "-C", "-c", STG_SNMPD_CONFIG});

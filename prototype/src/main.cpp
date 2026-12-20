@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "stg/feasibility/socket_runtime.h"
 #include <QCoreApplication>
 #include <QTextStream>
 
@@ -7,6 +8,8 @@
 #include <atomic>
 
 int main(int argc, char* argv[]) {
+    stg::feasibility::SocketRuntime sockets;
+    if (!sockets.ready()) { QTextStream(stderr) << "Unable to initialize network sockets.\n"; return 1; }
     QCoreApplication application(argc, argv);
     const auto arguments = application.arguments();
     if (arguments.size() == 3 && arguments[1] == "--probe") {

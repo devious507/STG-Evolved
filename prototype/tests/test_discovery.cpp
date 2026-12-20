@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "stg/feasibility/socket_runtime.h"
 #define STG_DISCOVERY_TEST
 #include "../src/interface_discovery.cpp"
 #include <QtTest/QTest>
@@ -45,7 +46,9 @@ bool fakeQuery(void*, int command, const std::vector<oid>& name, Reply& reply,
 }
 class DiscoveryTest : public QObject {
     Q_OBJECT
+    stg::feasibility::SocketRuntime sockets;
 private slots:
+    void initTestCase() { QVERIFY(sockets.ready()); }
     void controlledWalk() {
         ProbeRequest request; request.target = "127.0.0.1:1161"; request.community = "public";
         std::atomic_bool cancel{false}; queryOverride = fakeQuery;

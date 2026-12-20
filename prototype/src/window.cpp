@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "stg/feasibility/rate_engine.h"
 #include "stg/feasibility/interface_discovery.h"
+#include "stg/feasibility/socket_runtime.h"
 #include <QApplication>
 #include <QAbstractItemView>
 #include <QComboBox>
@@ -558,6 +559,8 @@ int main(int argc, char** argv) {
         return 0;
     }
 #endif
+    SocketRuntime sockets;
+    if (!sockets.ready()) { QTextStream(stderr) << "Unable to initialize network sockets." << Qt::endl; return 1; }
     QApplication app(argc, argv); Window window; window.show(); window.applyStartup(options); return app.exec();
 }
 #endif

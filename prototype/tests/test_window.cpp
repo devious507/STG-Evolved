@@ -7,12 +7,14 @@
 
 class WindowTest : public QObject {
     Q_OBJECT
+    stg::feasibility::SocketRuntime sockets;
     static void configure(Window& w) {
         w.host->setText("127.0.0.1:1161"); w.community->setText("public");
         w.oid1->setText("1.3.6.1.2.1.2.2.1.10.1");
         w.oid2->setText("1.3.6.1.2.1.2.2.1.16.1"); w.interval->setValue(100);
     }
 private slots:
+    void initTestCase() { QVERIFY(sockets.ready()); }
     void commandLineOptions() {
         const auto defaults = parseStartup({"stg_evolved"}); QVERIFY(defaults.ok); QCOMPARE(defaults.version, QString("2c")); QVERIFY(!defaults.probe);
         const auto shortOptions = parseStartup({"stg_evolved", "-v", "1", "-c", "example", "--probe", "10.1.1.1"});
@@ -267,6 +269,7 @@ private slots:
         QVERIFY(!interfaceSpeed(std::nullopt, std::nullopt));
     }
     void discoveryUsesLocalSimulator() {
+        if (QStringLiteral(STG_SNMPD_EXECUTABLE).isEmpty()) QSKIP("snmpd is not available");
         QProcess agent; agent.start(STG_SNMPD_EXECUTABLE, {"-f", "-Lo", "-C", "-c", STG_SNMPD_CONFIG});
         QVERIFY2(agent.waitForStarted(3000), qPrintable(agent.errorString())); QTest::qWait(100);
         ProbeRequest request; request.target = "127.0.0.1:1161"; request.community = "public"; request.timeout_ms = 1000;
@@ -490,6 +493,7 @@ private slots:
         w.showAverage->setChecked(true); QVERIFY(redPixels() > 0);
     }
     void localSimulatorProducesLiveValues() {
+        if (QStringLiteral(STG_SNMPD_EXECUTABLE).isEmpty()) QSKIP("snmpd is not available");
         QProcess agent; agent.start(STG_SNMPD_EXECUTABLE, {"-f", "-Lo", "-C", "-c", STG_SNMPD_CONFIG});
         QVERIFY2(agent.waitForStarted(3000), qPrintable(agent.errorString())); QTest::qWait(100);
         Window w; configure(w); w.show(); w.start->click();
