@@ -32,7 +32,7 @@ macOS support tracks Homebrew's fully supported Apple Silicon macOS versions. Wh
 
 ## Distribution
 
-The existing release plan calls for a Developer ID-signed and notarized Apple Silicon macOS `.dmg` containing the application bundle, and a portable Windows `.zip` containing Authenticode-signed executables and dependencies. Release archives will have published SHA-256 checksums and detached project signatures. Qt and Net-SNMP runtime libraries are dynamically linked and bundled privately; no system-installed runtime or service is required. A Homebrew formula is being considered as an alternative macOS distribution approach; it has not yet replaced this plan. Neither planned format requires an installer or elevated privileges for normal monitoring. A per-user Windows installer may be evaluated later as an optional convenience.
+The macOS release will use a source-built Homebrew formula, with Homebrew managing the required libraries. Users will need Homebrew and Apple's command-line developer tools; a signed and notarized DMG is not required. The [formula template and release prerequisites](packaging/homebrew/README.md) are not yet a published or validated package. Windows retains the planned portable `.zip` containing Authenticode-signed executables and privately bundled dependencies, with a published SHA-256 checksum and detached project signature. Normal monitoring requires no elevated privileges or background service. A per-user Windows installer may be evaluated later as an optional convenience.
 
 ## Planned capabilities
 
