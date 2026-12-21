@@ -12,6 +12,37 @@ spec.loader.exec_module(package)
 
 
 class PackageTest(unittest.TestCase):
+    def test_runtime_selection_and_copy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            crt = root / '14.52.37025' / 'x64' / 'Microsoft.VC145.CRT'
+            crt.mkdir(parents=True)
+            output = root / 'out'
+            output.mkdir()
+            names = ('msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll')
+            for name in names:
+                (crt / name).write_bytes(name.encode())
+            result = mock.Mock(stdout='8664 machine (x64)')
+            with mock.patch.object(package.subprocess, 'run', return_value=result):
+                files = package.runtime_files(crt, 'dumpbin')
+                package.copy_runtime(files, output)
+                self.assertEqual({p.name for p in output.iterdir()}, set(names))
+                (output / names[0]).write_bytes(b'conflicting')
+                with self.assertRaisesRegex(ValueError, 'Conflicting'):
+                    package.copy_runtime(files, output)
+                (crt / names[0]).unlink()
+                with self.assertRaisesRegex(ValueError, 'missing'):
+                    package.runtime_files(crt, 'dumpbin')
+                (crt / names[0]).touch()
+                result.stdout = '14C machine (x86)'
+                with self.assertRaisesRegex(ValueError, 'not x64'):
+                    package.runtime_files(crt, 'dumpbin')
+            older = root / '14.44.35112' / 'x64' / 'Microsoft.VC143.CRT'
+            with self.assertRaisesRegex(ValueError, '14.52'):
+                package.runtime_files(older, 'dumpbin')
+            with self.assertRaisesRegex(ValueError, 'x64 release'):
+                package.runtime_files(crt.parent / 'Microsoft.VC145.DebugCRT', 'dumpbin')
+
     def test_build_cache_requires_matching_release_inputs(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
@@ -107,6 +138,21 @@ class PackageTest(unittest.TestCase):
             with mock.patch.object(package.subprocess, 'run', return_value=mock.Mock(stdout='unexpected output')):
                 with self.assertRaisesRegex(ValueError, 'Could not read imported DLLs'):
                     package.scan_dependencies(base, 'dumpbin', base)
+
+    def test_runtime_must_be_packaged_even_if_installed_on_build_host(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            folder, system = base / 'app', base / 'system'
+            folder.mkdir()
+            system.mkdir()
+            (folder / 'stg_evolved.exe').touch()
+            (system / 'vcruntime140_1.dll').touch()
+            result = mock.Mock(stdout='    VCRUNTIME140_1.dll\n')
+            with mock.patch.object(package.subprocess, 'run', return_value=result):
+                with self.assertRaisesRegex(ValueError, 'must be bundled'):
+                    package.scan_dependencies(folder, 'dumpbin', system)
+                (folder / 'vcruntime140_1.dll').touch()
+                package.scan_dependencies(folder, 'dumpbin', system)
 
 
 if __name__ == '__main__':

@@ -15,6 +15,7 @@ import sys
 PACKAGE = re.compile(r'^\s*set\(([^\s()]+)_PACKAGE_FOLDER_RELEASE\s+"([^"\r\n]+)"\s*\)\s*$', re.I | re.M)
 DLL = re.compile(r'^\s*([A-Za-z0-9_.-]+\.dll)\s*$', re.I | re.M)
 API_SET = re.compile(r'^(api-ms-win-|ext-ms-win-)', re.I)
+MSVC_RUNTIME = re.compile(r'^(?:vcruntime140(?:_\w+)?|msvcp140(?:_\w+)?|concrt140|vccorlib140)\.dll$', re.I)
 
 
 def cmake_cache(path):
@@ -83,6 +84,32 @@ def copy_unique(source, destination):
     shutil.copy2(source, destination)
 
 
+def runtime_files(crt, dumpbin):
+    if crt.parent.name.lower() != 'x64' or not re.fullmatch(r'Microsoft\.VC\d+\.CRT', crt.name, re.I):
+        raise ValueError('Specify an x64 release Microsoft.VC*.CRT directory from Visual Studio Redist')
+    try:
+        version = tuple(int(part) for part in crt.parent.parent.name.split('.'))
+    except ValueError:
+        raise ValueError('Runtime directory must have a numeric version') from None
+    if len(version) < 2 or version < (14, 52):
+        raise ValueError('Runtime version 14.52 or newer is required for this tested build')
+    files = sorted(p for p in crt.glob('*.dll') if MSVC_RUNTIME.fullmatch(p.name))
+    required = {'vcruntime140.dll', 'vcruntime140_1.dll', 'msvcp140.dll'}
+    if not required.issubset({p.name.lower() for p in files}):
+        raise ValueError('The CRT directory is missing required release runtime DLLs')
+    for dll in files:
+        headers = subprocess.run([dumpbin, '/nologo', '/headers', str(dll)], capture_output=True,
+                                 text=True, errors='replace', check=True).stdout
+        if not re.search(r'\b8664\s+machine\s+\(x64\)', headers, re.I):
+            raise ValueError(f'CRT DLL is not x64: {dll.name}')
+    return files
+
+
+def copy_runtime(files, destination):
+    for dll in files:
+        copy_unique(dll, destination / dll.name)
+
+
 def imported_dlls(output):
     return {name.lower() for name in DLL.findall(output)}
 
@@ -98,6 +125,9 @@ def scan_dependencies(folder, dumpbin, system_dir):
         if binary.suffix.lower() == '.exe' and not dependencies:
             raise ValueError(f'Could not read imported DLLs for {binary.name}')
         for dll in dependencies:
+            if MSVC_RUNTIME.match(dll) and dll not in packaged:
+                missing.add(f'{binary.relative_to(folder)}: {dll} (must be bundled)')
+                continue
             if API_SET.match(dll) or dll in packaged:
                 continue
             if (binary.parent / dll).is_file() or (system_dir / dll).is_file():
@@ -113,6 +143,7 @@ def main():
     parser.add_argument('--conan', required=True, type=Path, help='Conan generator directory')
     parser.add_argument('--qt', required=True, type=Path, help='Qt msvc2022_64 directory')
     parser.add_argument('--output', required=True, type=Path, help='new destination directory')
+    parser.add_argument('--msvc-crt', required=True, type=Path, help='licensed x64 release Microsoft.VC*.CRT directory')
     parser.add_argument('--require-clean', action='store_true', help='require clean tracked source')
     args = parser.parse_args()
     if sys.platform != 'win32':
@@ -122,6 +153,8 @@ def main():
     dumpbin = shutil.which('dumpbin.exe')
     if not deployqt.is_file() or not dumpbin:
         parser.error('Missing windeployqt.exe or dumpbin.exe; use the x64 Native Tools prompt')
+    crt = args.msvc_crt
+    crt_files = runtime_files(crt, dumpbin)
     source = Path(__file__).resolve().parents[1]
     if args.output.exists():
         parser.error(f'Destination already exists; choose a new path: {args.output}')
@@ -148,6 +181,7 @@ def main():
         licenses = root / 'licenses'
         if licenses.is_dir():
             shutil.copytree(licenses, args.output / 'licenses' / name)
+    copy_runtime(crt_files, args.output)
     license_file = Path(__file__).resolve().parents[1] / 'LICENSE'
     if not license_file.is_file():
         raise ValueError('Project LICENSE not found')
@@ -172,7 +206,10 @@ def main():
     (args.output / 'README-test.txt').write_text(
         'STG Evolved Windows feasibility test; not a release.\n'
         'Copy this entire folder to the target and run stg_evolved.exe.\n'
-        'The target may need the Microsoft Visual C++ x64 Redistributable.\n'
+        'Microsoft Visual C++ runtime DLLs are deployed alongside the application.\n'
+        'App-local runtime DLLs must be updated and redistributed by the project.\n'
+        f'Microsoft CRT source directory: {crt}\n'
+        'Microsoft runtime redistribution: https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files\n'
         'This helper checks imported DLLs, not all dynamically loaded dependencies.\n'
         f'Source commit: {revision} ({"tracked changes present" if dirty else "tracked files clean"}).\n'
         f'Executable SHA-256: {executable_hash}\n'
