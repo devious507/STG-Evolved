@@ -16,7 +16,11 @@ if(WIN32)
     add_compile_definitions(NOMINMAX)
 endif()
 
-find_package(Qt6 6.12...<6.13 REQUIRED COMPONENTS Core Test Widgets Concurrent)
+if(WIN32)
+    find_package(Qt6 6.12.1 EXACT REQUIRED COMPONENTS Core Test Widgets Concurrent)
+else()
+    find_package(Qt6 6.12...<6.13 REQUIRED COMPONENTS Core Test Widgets Concurrent)
+endif()
 qt_standard_project_setup()
 
 if(WIN32)

@@ -12,6 +12,36 @@ spec.loader.exec_module(package)
 
 
 class PackageTest(unittest.TestCase):
+    def test_build_cache_requires_matching_release_inputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            build, source, conan, qt = (base / name for name in ('build', 'source', 'conan', 'qt'))
+            for directory in (build, source, conan, qt):
+                directory.mkdir()
+            cache = build / 'CMakeCache.txt'
+            cache.write_text(
+                f'CMAKE_HOME_DIRECTORY:INTERNAL={source}\n'
+                f'CMAKE_TOOLCHAIN_FILE:FILEPATH={conan / "conan_toolchain.cmake"}\n'
+                f'net-snmp_DIR:PATH={conan}\n'
+                f'Qt6_DIR:PATH={qt / "lib" / "cmake" / "Qt6"}\n'
+                'CMAKE_BUILD_TYPE:STRING=Release\nCMAKE_GENERATOR:INTERNAL=Ninja\n')
+            package.verify_build_inputs(build, source, conan, qt)
+            original = cache.read_text()
+            cache.write_text(original.replace(f'net-snmp_DIR:PATH={conan}',
+                                              f'net-snmp_DIR:PATH={base / "different"}'))
+            with self.assertRaisesRegex(ValueError, 'net-snmp_DIR'):
+                package.verify_build_inputs(build, source, conan, qt)
+            cache.write_text(original)
+            cache.write_text(cache.read_text().replace('=Release', '=Debug'))
+            with self.assertRaisesRegex(ValueError, 'Release'):
+                package.verify_build_inputs(build, source, conan, qt)
+
+    def test_source_revision_reports_dirty_state(self):
+        revision = 'a' * 40
+        results = [mock.Mock(stdout=revision + '\n'), mock.Mock(stdout=' M CMakeLists.txt\n')]
+        with mock.patch.object(package.subprocess, 'run', side_effect=results):
+            self.assertEqual(package.source_revision(Path('/source')), (revision, True))
+
     def test_package_roots_are_deduplicated_and_references_ignored(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)

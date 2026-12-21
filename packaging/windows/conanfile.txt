@@ -1,0 +1,10 @@
+[requires]
+net-snmp/5.9.5.2
+
+[options]
+net-snmp/*:shared=True
+
+[generators]
+CMakeDeps
+CMakeToolchain
+VirtualRunEnv

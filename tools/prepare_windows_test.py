@@ -17,6 +17,46 @@ DLL = re.compile(r'^\s*([A-Za-z0-9_.-]+\.dll)\s*$', re.I | re.M)
 API_SET = re.compile(r'^(api-ms-win-|ext-ms-win-)', re.I)
 
 
+def cmake_cache(path):
+    values = {}
+    for line in path.read_text(encoding='utf-8').splitlines():
+        if not line or line.startswith(('#', '//')) or ':' not in line or '=' not in line:
+            continue
+        key, remainder = line.split(':', 1)
+        if '=' in remainder:
+            values[key] = remainder.split('=', 1)[1]
+    return values
+
+
+def same_path(left, right):
+    return os.path.normcase(str(Path(left).resolve())) == os.path.normcase(str(Path(right).resolve()))
+
+
+def verify_build_inputs(build, source, conan, qt):
+    cache = cmake_cache(build / 'CMakeCache.txt')
+    expected_paths = {
+        'CMAKE_HOME_DIRECTORY': source,
+        'CMAKE_TOOLCHAIN_FILE': conan / 'conan_toolchain.cmake',
+        'net-snmp_DIR': conan,
+        'Qt6_DIR': qt / 'lib' / 'cmake' / 'Qt6',
+    }
+    for key, expected in expected_paths.items():
+        if not cache.get(key) or not same_path(cache[key], expected):
+            raise ValueError(f'Build cache {key} does not match the requested source or dependency path')
+    if cache.get('CMAKE_BUILD_TYPE') != 'Release' or cache.get('CMAKE_GENERATOR') != 'Ninja':
+        raise ValueError('Build must use the Ninja generator and Release configuration')
+
+
+def source_revision(source):
+    revision = subprocess.run(['git', '-C', str(source), 'rev-parse', '--verify', 'HEAD'],
+                              capture_output=True, text=True, check=True).stdout.strip()
+    if not re.fullmatch(r'[0-9a-fA-F]{40,64}', revision):
+        raise ValueError('Unable to determine the source commit')
+    status = subprocess.run(['git', '-C', str(source), 'status', '--porcelain', '--untracked-files=no'],
+                            capture_output=True, text=True, check=True).stdout
+    return revision, bool(status.strip())
+
+
 def package_roots(metadata):
     result = {}
     for path in sorted(metadata.glob('*-release-x86_64-data.cmake')):
@@ -73,22 +113,35 @@ def main():
     parser.add_argument('--conan', required=True, type=Path, help='Conan generator directory')
     parser.add_argument('--qt', required=True, type=Path, help='Qt msvc2022_64 directory')
     parser.add_argument('--output', required=True, type=Path, help='new destination directory')
+    parser.add_argument('--require-clean', action='store_true', help='require clean tracked source')
     args = parser.parse_args()
     if sys.platform != 'win32':
         parser.error('This packaging helper must run on Windows')
     executable = args.build / 'stg_evolved.exe'
     deployqt = args.qt / 'bin' / 'windeployqt.exe'
     dumpbin = shutil.which('dumpbin.exe')
-    if not executable.is_file() or not deployqt.is_file() or not dumpbin:
-        parser.error('Missing executable, windeployqt.exe, or dumpbin.exe; use the x64 Native Tools prompt')
+    if not deployqt.is_file() or not dumpbin:
+        parser.error('Missing windeployqt.exe or dumpbin.exe; use the x64 Native Tools prompt')
+    source = Path(__file__).resolve().parents[1]
+    if args.output.exists():
+        parser.error(f'Destination already exists; choose a new path: {args.output}')
+    verify_build_inputs(args.build, source, args.conan, args.qt)
+    revision, dirty = source_revision(source)
+    if args.require_clean and dirty:
+        parser.error('Tracked source has uncommitted changes; --require-clean requires clean source')
+    subprocess.run(['cmake', '--build', str(args.build), '--target', 'stg_evolved', '--clean-first'], check=True)
+    if not executable.is_file():
+        raise ValueError('Build did not produce stg_evolved.exe')
+    verify_build_inputs(args.build, source, args.conan, args.qt)
+    if source_revision(source) != (revision, dirty):
+        raise ValueError('Source revision or tracked state changed during the build')
     roots = package_roots(args.conan)
     net_bin = roots['net-snmp'] / 'bin'
     if not any(p.name.lower() == 'netsnmp.dll' for p in net_bin.glob('*.dll')):
         parser.error('The Conan Net-SNMP package does not contain bin/netsnmp.dll')
-    if args.output.exists():
-        parser.error(f'Destination already exists; choose a new path: {args.output}')
     args.output.mkdir(parents=True)
     shutil.copy2(executable, args.output / executable.name)
+    executable_hash = hashlib.sha256((args.output / executable.name).read_bytes()).hexdigest()
     for name, root in roots.items():
         for dll in sorted((root / 'bin').glob('*.dll')):
             copy_unique(dll, args.output / dll.name)
@@ -121,6 +174,8 @@ def main():
         'Copy this entire folder to the target and run stg_evolved.exe.\n'
         'The target may need the Microsoft Visual C++ x64 Redistributable.\n'
         'This helper checks imported DLLs, not all dynamically loaded dependencies.\n'
+        f'Source commit: {revision} ({"tracked changes present" if dirty else "tracked files clean"}).\n'
+        f'Executable SHA-256: {executable_hash}\n'
         'Source and GPL license: https://github.com/devious507/STG-Evolved\n'
         'Qt license and source information: https://doc.qt.io/qt-6/licensing.html\n'
         'Net-SNMP source: https://www.net-snmp.org/download.html\n'
