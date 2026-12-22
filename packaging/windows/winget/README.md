@@ -8,7 +8,7 @@ full archive must retain the adjacent Qt and Net-SNMP DLLs, Qt plugins,
 runtime files and notices. This is a binary package; it does not install Qt
 or Net-SNMP as separate WinGet dependencies.
 
-The [0.1.0-preview.2 manifest](manifests/d/Devious507/STGEvolved/Preview/0.1.0-preview.2/) is prepared separately for the published Windows preview. Its package ID is `Devious507.STGEvolved.Preview`, keeping preview installs separate from a future stable package. It points to the [published release](https://github.com/devious507/STG-Evolved/releases/tag/v0.1.0-preview.2) and its verified ZIP checksum. The public multi-file manifest still needs Windows validation and an install test before submission.
+The [0.1.0-preview.2 manifest](manifests/d/Devious507/STGEvolved/Preview/0.1.0-preview.2/) is prepared separately for the published Windows preview. Its package ID is `Devious507.STGEvolved.Preview`, keeping preview installs separate from a future stable package. It points to the [published release](https://github.com/devious507/STG-Evolved/releases/tag/v0.1.0-preview.2) and its verified ZIP checksum. The maintainer reported that this public-URL manifest passed `winget validate`, installed successfully, and opened on the Windows build PC. Live monitoring from this particular WinGet installation was not reported.
 
 ## Local test result
 
@@ -26,7 +26,8 @@ working directory succeeded. The cause of the initial failure is unknown.
 The candidate ZIP's reported SHA-256 was
 `8d8cadedba3397055e73dde3be29a4cd58c1cf2578fcce4362050d592e6098b2`.
 This is the hash of the **test candidate**, not necessarily the eventual
-release ZIP. The public multi-file manifest has not been validated or tested.
+release ZIP. The earlier candidate's live CMTS test is distinct from the
+subsequent public-URL preview manifest test described above.
 
 ## Before submitting
 
