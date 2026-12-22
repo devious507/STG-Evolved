@@ -43,7 +43,7 @@ Homebrew builds the application from source and manages its dependencies. Run `s
 
 On macOS, a normal launch returns the terminal prompt while the window continues running. Command-line help and argument errors are displayed in the terminal before the application starts.
 
-Windows distribution remains planned as a portable `.zip` containing signed executables and privately bundled dependencies. Normal monitoring requires no elevated privileges or background service.
+Windows distribution remains planned as an unsigned portable `.zip` with privately bundled dependencies and a published SHA-256 checksum. A detached signature is optional. Windows may warn about or block an unfamiliar unsigned application. Normal monitoring requires no elevated privileges or background service.
 
 ## Preview capabilities
 

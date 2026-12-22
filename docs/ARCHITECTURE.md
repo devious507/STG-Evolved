@@ -53,7 +53,7 @@ Use Qt 6.12, CMake 3.25 or later as the sole supported build system, Ninja as th
 
 Dynamically link Qt and Net-SNMP. On macOS, a source-built Homebrew formula declares and uses Homebrew-managed dependencies. On Windows, bundle the exact runtime libraries privately beside the executable. Ship applicable license notices and corresponding-source information. Verify macOS dependency and plugin compatibility on supported Apple Silicon systems, including launch from the installed formula.
 
-The macOS formula references an immutable source archive and its SHA-256 checksum; a signed and notarized DMG is not required. On Windows, Authenticode-sign the executable and every bundled DLL with timestamped signatures before placing them in the portable ZIP. Publish a SHA-256 checksum and detached project signature for the Windows release archive. Windows certificate acquisition, signing-key custody and release automation are release-readiness work, not prerequisites for developer builds.
+The macOS formula references an immutable source archive and its SHA-256 checksum; a signed and notarized DMG is not required. On Windows, distribute an unsigned project executable in a portable ZIP and publish a SHA-256 checksum of the archive. A detached project signature is optional. Preserve vendor-provided binaries and any existing vendor signatures without modification. Windows may warn about or block an unfamiliar unsigned application depending on security policy.
 
 CI is deferred until an approved public remote repository exists. At that point, use standard hosted CI for native macOS and Windows build/test checks on proposed changes, with minimal artifact retention. Run clean-machine packaging, native-binary inspection and release validation only for release candidates; the expected cadence is no more than one or two releases per year. Do not place signing keys in ordinary CI.
 
@@ -78,7 +78,7 @@ CI is deferred until an approved public remote repository exists. At that point,
 | 2026-12-18 | GPL-3.0-or-later is the intended project license | Maintainer-approved; dependency compatibility review required before adoption or release |
 | 2026-12-18 | macOS 14.4+ universal and Windows 10 22H2+/Windows 11 x86-64 are required deployment floors | macOS portion superseded by the Apple Silicon and Homebrew support policy below; Windows target remains |
 | 2026-12-18 | macOS supports Apple Silicon only and tracks Homebrew's fully supported macOS versions | Maintainer-approved; versions leaving full support become deprecated, not necessarily nonfunctional. Intel Macs are unsupported; verify actual dependencies and release tests. |
-| 2026-12-18 | Initial releases use a signed/notarized macOS DMG and signed portable Windows ZIP | macOS DMG portion superseded by the Homebrew formula decision below; Windows plan remains |
+| 2026-12-18 | Initial releases use a signed/notarized macOS DMG and signed portable Windows ZIP | Superseded by the Homebrew formula and unsigned Windows ZIP decisions below |
 | 2026-12-18 | Distribute macOS through a source-built Homebrew formula | Maintainer-approved; Homebrew and command-line developer tools are prerequisites. A release archive, checksum, tap and installation testing remain to be completed. |
 | 2026-12-18 | Qt 6 and modern C++ are the desktop stack | Maintainer-approved; use only GPL-3.0-or-later-compatible Qt modules and keep core logic independent of Qt UI classes where practical |
 | 2026-12-18 | Live graph uses an original, MRTG-inspired aesthetic | Preserve the functional visual language without copying STG or MRTG artwork, screenshots, source or exact UI layout |
@@ -100,11 +100,12 @@ CI is deferred until an approved public remote repository exists. At that point,
 | 2026-12-18 | Fixed scale uses positive per-scale maxima without clipping | Counter maxima are stored in bytes/s and converted for display; overflow is marked while true values remain in statistics/logs |
 | 2026-12-18 | Graph direction defaults to normal with optional reverse presentation | Normal is oldest-left/newest-right; reverse mirrors data and labels without affecting monitoring semantics |
 | 2026-12-18 | One independent monitoring session is hosted per window | Users may create more windows in-process or launch more instances; each window owns its request lifecycle and optional log |
+| 2026-12-22 | Windows release uses an unsigned portable ZIP with SHA-256 | Maintainer-approved; a detached signature is optional and vendor binaries remain unmodified |
 | 2026-12-18 | CMake, Ninja and C++17 are the build baseline | Use Qt's target-based CMake API; pin the minimum CMake version with the selected Qt 6 release line |
 | 2026-12-18 | Qt 6.12 and CMake 3.25+ are the supported framework/build-tool line | Verify support for the current Apple Silicon macOS policy and Windows 10/11 x86-64; Qt upgrades require explicit dependency review |
 | 2026-12-18 | Xcode 16+ with the macOS 15 SDK and MSVC 2022 are the native compiler toolchains | Verify Apple Silicon macOS and Windows x86-64 artifacts against their current targets |
 | 2026-12-18 | Qt and Net-SNMP are dynamically linked and bundled privately | macOS bundling superseded by the Homebrew formula decision; private bundling remains the Windows plan |
-| 2026-12-18 | Release artifacts use platform-native code signing plus detached archive verification | macOS signing superseded by the Homebrew formula decision; Windows retains timestamped Authenticode and detached archive verification |
+| 2026-12-18 | Release artifacts use platform-native code signing plus detached archive verification | Superseded by the Homebrew formula and unsigned Windows ZIP decisions |
 | 2026-12-18 | CI is deferred until an approved public remote repository exists | Use standard hosted native build/test checks with minimal artifact retention; reserve packaging validation for one or two annual release candidates |
 | 2026-12-18 | Numeric performance budgets are deferred until feasibility measurements exist | Set startup, memory and graph-redraw budgets from measured macOS and Windows prototype baselines |
 | 2026-12-18 | TimeTicks comparisons convert to milliseconds; Current is unavailable after an invalid outcome | Missing/malformed uptime may use local fallback with valid counters; rejected uptime decreases reset the baseline |

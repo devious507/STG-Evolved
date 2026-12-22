@@ -28,10 +28,10 @@ release ZIP. The public multi-file manifest has not been validated or tested.
 
 ## Before submitting
 
-1. Settle the Windows release version and signing policy, and make the final
+1. Choose the Windows release version and make the final
    ZIP and its complete notices and source references available at a stable,
    version-specific HTTPS URL controlled by the project. Do not use the local
-   test server or publish an unsigned candidate as the final release by
+   test server or publish a test candidate as the final release by
    accident.
 2. Copy the templates to a separate working directory and remove `.in` from
    their names. Replace `@VERSION@` consistently in all three files, and

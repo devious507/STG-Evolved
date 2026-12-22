@@ -59,7 +59,7 @@ The helper includes the project license, the Qt, translation, Mesa and LLVM noti
 
 The app-local runtime was taken from Visual Studio Community 2026's x64 `VC/Redist/MSVC/14.52.37025/Microsoft.VC145.CRT` directory. Microsoft's [redistribution list](https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution) permits distribution of files from `VC/redist`, unmodified and subject to the applicable license terms, with exceptions including debug and preview files. Preserve the exact runtime source and verify the terms and final files for the release.
 
-The test folder is not a signed release ZIP. Confirm the Qt corresponding-source arrangement, verify the final dependency notices and source references, and test and review the actual release artifact. The current requirements call for an Authenticode-signed executable, a checksum, and a detached project signature.
+The test folder is not a release ZIP. Confirm the Qt corresponding-source arrangement, verify the final dependency notices and source references, and test and review the actual release artifact. The approved Windows release uses an unsigned project executable and ZIP with a published SHA-256 checksum; a detached signature is optional. Leave vendor binaries and any existing vendor signatures unmodified.
 
 ## Prepare an unsigned release candidate
 
@@ -71,8 +71,17 @@ After committing the candidate source and building a new test folder with the co
 
 Use the newly built folder containing the current notice index; the helper refuses to overwrite an existing ZIP or checksum. It checks key runtime and notice files, verifies the executable hash and clean tracked-source state in `README-test.txt`, and retains that file as provenance. This metadata does not verify untracked source files or every dynamically loaded dependency. The ZIP includes an unsigned-candidate README, the full portable folder, and a separate SHA-256 file.
 
-Extract the ZIP on the target Windows machine and test launch, interface discovery, and live monitoring. This is an unsigned test candidate, not a published release. Before publication, follow the project's Windows signing and release review requirements; signing or changing any contents requires a fresh archive, checksum, and final-artifact test.
+Extract the ZIP on the target Windows machine and test launch, interface discovery, and live monitoring. This is an unsigned test candidate, not a published release. Before publication, follow the project's release review requirements. Changing any contents requires a fresh archive, checksum, and final-artifact test.
+
+For a Windows preview release, use a freshly built folder whose recorded clean
+source commit is the exact commit selected for the release tag. Pass that full
+commit using `--expected-commit` and a preview version such as
+`--version 0.1.0-preview.2`. The helper verifies the commit and executable
+hash, creates an unsigned preview ZIP and checksum, and replaces the local
+test README with a preview README containing the source link and executable
+hash. The preview README omits the build machine's CRT path. Test the exact
+preview ZIP on Windows before publication; the helper does not publish it.
 
 ## WinGet feasibility
 
-The maintainer tested a local WinGet manifest for the unsigned `0.1.0-rc.1` ZIP. The WinGet-installed app opened on the Windows 11 build PC, with DLLs, plugins and notices present. On the Windows 10 Home 22H2 VM, the WinGet-installed executable opened, discovered interfaces and monitored live CMTS traffic. This was a local test, not a public WinGet submission or a test of a signed final release. Details and a draft three-file public manifest are in [packaging/windows/winget](../packaging/windows/winget/README.md).
+The maintainer tested a local WinGet manifest for the unsigned `0.1.0-rc.1` ZIP. The WinGet-installed app opened on the Windows 11 build PC, with DLLs, plugins and notices present. On the Windows 10 Home 22H2 VM, the WinGet-installed executable opened, discovered interfaces and monitored live CMTS traffic. This was a local test, not a public WinGet submission or a test of the final release ZIP. Details and a draft three-file public manifest are in [packaging/windows/winget](../packaging/windows/winget/README.md).

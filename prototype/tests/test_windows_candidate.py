@@ -54,6 +54,25 @@ class CandidateTest(unittest.TestCase):
             candidate.prepare(self.folder, self.output, '1.0.0-rc.1')
         self.assertEqual(list(self.output.iterdir()), [])
 
+    def test_preview_contains_provenance_without_local_test_readme(self):
+        readme = self.folder / 'README-test.txt'
+        readme.write_text(readme.read_text() + 'Microsoft CRT source directory: C:\\Users\\private\\CRT\n')
+        archive, checksum = candidate.prepare(self.folder, self.output, '0.1.0-preview.2', 'a' * 40)
+        with zipfile.ZipFile(archive) as z:
+            self.assertNotIn('README-test.txt', z.namelist())
+            text = z.read('README-preview.txt').decode('utf-8')
+            self.assertIn('unsigned Windows preview', text)
+            self.assertIn('a' * 40, text)
+            self.assertNotIn('C:\\Users\\private', text)
+            self.assertIn('licenses/qt/README.txt', z.namelist())
+        self.assertEqual(checksum.read_text().split()[0], hashlib.sha256(archive.read_bytes()).hexdigest())
+
+    def test_preview_requires_matching_full_commit(self):
+        for expected in (None, 'a' * 7, 'b' * 40):
+            with self.assertRaisesRegex(ValueError, 'commit'):
+                candidate.prepare(self.folder, self.output, '0.1.0-preview.2', expected)
+        self.assertEqual(list(self.output.iterdir()), [])
+
     def test_rejects_dirty_build_and_output_inside_input(self):
         readme = self.folder / 'README-test.txt'
         readme.write_text(readme.read_text().replace('tracked files clean', 'tracked changes present'))
