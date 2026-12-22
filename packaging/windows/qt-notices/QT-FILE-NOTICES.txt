@@ -1,0 +1,200 @@
+Qt 6.12.1 SPDX attribution records — conservative evidence set
+Qt DLL filename matches are not checksum matches to the SBOM; source correspondence is unverified.
+Translation input catalogs were sufficient to reproduce outputs, not proven unique original inputs.
+Third-party attribution and license texts must be reviewed alongside DEPENDENCY-LEDGER.txt.
+
+Qt6Core.dll [qtbase; name match only, SBOM checksum mismatch]
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+Qt6Gui.dll [qtbase; name match only, SBOM checksum mismatch]
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+Qt6Network.dll [qtbase; name match only, SBOM checksum mismatch]
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+Qt6Svg.dll [qtsvg; name match only, SBOM checksum mismatch]
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+Qt6Widgets.dll [qtbase; name match only, SBOM checksum mismatch]
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+generic/qtuiotouchplugin.dll [qtbase; name match only, SBOM checksum mismatch]
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+iconengines/qsvgicon.dll [qtsvg; name match only, SBOM checksum mismatch]
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+imageformats/qgif.dll [qtbase; name match only, SBOM checksum mismatch]
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+imageformats/qico.dll [qtbase; name match only, SBOM checksum mismatch]
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+imageformats/qjpeg.dll [qtbase; name match only, SBOM checksum mismatch]
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+imageformats/qsvg.dll [qtsvg; name match only, SBOM checksum mismatch]
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+networkinformation/qnetworklistmanager.dll [qtbase; name match only, SBOM checksum mismatch]
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+platforms/qwindows.dll [qtbase; name match only, SBOM checksum mismatch]
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+styles/qmodernwindowsstyle.dll [qtbase; name match only, SBOM checksum mismatch]
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+tls/qcertonlybackend.dll [qtbase; name match only, SBOM checksum mismatch]
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+tls/qschannelbackend.dll [qtbase; name match only, SBOM checksum mismatch]
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_ar.qm [reproduced from qtbase_ar.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_bg.qm [reproduced from qtbase_bg.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_ca.qm [reproduced from qtbase_ca.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_cs.qm [reproduced from qtbase_cs.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_da.qm [reproduced from qtbase_da.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_de.qm [reproduced from qtbase_de.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_en.qm [reproduced from qtbase_en.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_es.qm [reproduced from qtbase_es.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_fa.qm [reproduced from qtbase_fa.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_fi.qm [reproduced from qtbase_fi.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_fr.qm [reproduced from qtbase_fr.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_gd.qm [reproduced from qtbase_gd.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_he.qm [reproduced from qtbase_he.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_hr.qm [reproduced from qtbase_hr.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_hu.qm [reproduced from qtbase_hu.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_it.qm [reproduced from qtbase_it.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_ja.qm [reproduced from qtbase_ja.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_ka.qm [reproduced from qtbase_ka.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_kk.qm [reproduced from qtbase_kk.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_ko.qm [reproduced from qtbase_ko.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_lg.qm [reproduced from qtbase_lg.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_lv.qm [reproduced from qtbase_lv.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_nl.qm [reproduced from qtbase_nl.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_nn.qm [reproduced from qtbase_nn.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_pl.qm [reproduced from qtbase_pl.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_pt_BR.qm [reproduced from qtbase_pt_BR.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_ru.qm [reproduced from qtbase_ru.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_sk.qm [reproduced from qtbase_sk.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_sv.qm [reproduced from qtbase_sv.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_tr.qm [reproduced from qtbase_tr.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_uk.qm [reproduced from qtbase_uk.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_zh_CN.qm [reproduced from qtbase_zh_CN.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+translations/qt_zh_TW.qm [reproduced from qtbase_zh_TW.qm; input matches SBOM]
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.

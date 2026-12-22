@@ -12,6 +12,19 @@ spec.loader.exec_module(package)
 
 
 class PackageTest(unittest.TestCase):
+    def test_qt_notices_are_copied_and_missing_required_text_is_rejected(self):
+        source = SCRIPT.parents[1] / 'packaging' / 'windows' / 'qt-notices'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            destination = root / 'notices'
+            package.copy_qt_notices(source, destination)
+            self.assertEqual((destination / 'LLVMPIPE-NOTICE.txt').read_bytes(),
+                             (source / 'LLVMPIPE-NOTICE.txt').read_bytes())
+            self.assertTrue((destination / 'qtbase' / 'src' / 'gui' / 'util' / 'LICENSE.XSVG.txt').is_file())
+            (destination / 'LLVMPIPE-NOTICE.txt').unlink()
+            with self.assertRaisesRegex(ValueError, 'LLVMPIPE-NOTICE'):
+                package.copy_qt_notices(destination, root / 'incomplete')
+
     def test_deploy_qt_omits_system_graphics_compilers(self):
         with mock.patch.object(package.subprocess, 'run') as run:
             package.deploy_qt(Path('windeployqt.exe'), Path('app.exe'))

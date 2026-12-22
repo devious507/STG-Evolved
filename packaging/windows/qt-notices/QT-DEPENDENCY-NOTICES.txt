@@ -1,0 +1,593 @@
+Qt 6.12.1 SPDX attribution records — conservative evidence set
+Traverses SPDX DEPENDS_ON package relationships only; other relationships and file-level
+copyrights are excluded. Metadata does not prove deployed binary composition or source correspondence.
+Unresolved references:
+
+[qtbase] BundledFreetype_Attribution_freetype-bdf (SPDXRef-Package-qtbase-qt-3rdparty-sources-BundledFreetype-Attribution-freetype-bdf-aac38e9857eb)
+  Version: unknown
+  License: MIT
+  Source: https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.gz
+  Copyright: Copyright (c) 2000 Computing Research Labs, New Mexico State University
+Copyright (c) 2001-2014 Francesco Zappa Nardelli
+
+[qtbase] BundledFreetype_Attribution_freetype-pcf (SPDXRef-Package-qtbase-qt-3rdparty-sources-BundledFreetype-Attribution-freetype-pcf-aac38e9857eb)
+  Version: unknown
+  License: MIT AND MIT-open-group
+  Source: https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.gz
+  Copyright: Copyright (c) 2001, 2012 David Turner, Robert Wilhelm, and Werner Lemberg
+Copyright (c) 2000-2014 Francesco Zappa Nardelli
+Copyright (c) 1990, 1994, 1998 The Open Group
+
+[qtbase] BundledFreetype_Attribution_freetype-zlib (SPDXRef-Package-qtbase-qt-3rdparty-sources-BundledFreetype-Attribution-freetype-zlib-aac38e9857eb)
+  Version: unknown
+  License: Zlib
+  Source: https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.gz
+  Copyright: Copyright (C) 1995-2024 Jean-loup Gailly and Mark Adler
+
+[qtbase] BundledPcre2_Attribution_pcre2-sljit (SPDXRef-Package-qtbase-qt-3rdparty-sources-BundledPcre2-Attribution-pcre2-sljit-aac38e9857eb)
+  Version: 10.49
+  License: BSD-2-Clause
+  Source: https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2
+  Copyright: Copyright Zoltan Herczeg
+
+[qtbase] Core_Attribution_blake2 (SPDXRef-Package-qtbase-qt-3rdparty-sources-Core-Attribution-blake2-aac38e9857eb)
+  Version: ed1974ea83433eba7b2d95c5dcd9ac33cb847913
+  License: CC0-1.0 OR Apache-2.0
+  Source: https://github.com/BLAKE2/BLAKE2/tree/ed1974ea83433eba7b2d95c5dcd9ac33cb847913
+  Copyright: Copyright 2012, Samuel Neves <sneves@dei.uc.pt>
+
+[qtbase] Core_Attribution_doubleconversion (SPDXRef-Package-qtbase-qt-3rdparty-sources-Core-Attribution-doubleconversion-aac38e9857eb)
+  Version: 3.4.0
+  License: BSD-3-Clause
+  Source: https://github.com/google/double-conversion/releases/tag/v3.4.0
+  Copyright: Copyright 2006-2012, the V8 project authors
+
+[qtbase] Core_Attribution_easing (SPDXRef-Package-qtbase-qt-3rdparty-sources-Core-Attribution-easing-aac38e9857eb)
+  Version: unknown
+  License: BSD-3-Clause
+  Source: http://robertpenner.com/easing/
+  Copyright: Copyright (c) 2001 Robert Penner
+
+[qtbase] Core_Attribution_md4 (SPDXRef-Package-qtbase-qt-3rdparty-sources-Core-Attribution-md4-aac38e9857eb)
+  Version: unknown
+  License: CC0-1.0
+  Source: NOASSERTION
+  Copyright: Written by Alexander Peslyak - better known as Solar Designer <solar@openwall.com> - in 2001, and placed in the public domain. There's absolutely no warranty.
+
+[qtbase] Core_Attribution_md5 (SPDXRef-Package-qtbase-qt-3rdparty-sources-Core-Attribution-md5-aac38e9857eb)
+  Version: unknown
+  License: CC0-1.0
+  Source: NOASSERTION
+  Copyright: Written by Colin Plumb in 1993, no copyright is claimed. Ian Jackson <ian@chiark.greenend.org.uk>.
+
+[qtbase] Core_Attribution_rfc6234 (SPDXRef-Package-qtbase-qt-3rdparty-sources-Core-Attribution-rfc6234-aac38e9857eb)
+  Version: unknown
+  License: BSD-3-Clause
+  Source: NOASSERTION
+  Copyright: Copyright (c) 2011 IETF Trust and the persons identified as authors of the code.
+
+[qtbase] Core_Attribution_sha1 (SPDXRef-Package-qtbase-qt-3rdparty-sources-Core-Attribution-sha1-aac38e9857eb)
+  Version: unknown
+  License: LicenseRef-SHA1-Public-Domain
+  Source: http://www.dominik-reichl.de/projects/csha1/
+  Copyright: Copyright (C) Dominik Reichl <dominik.reichl@t-online.de>
+Copyright (C) 2016 The Qt Company Ltd
+
+[qtbase] Core_Attribution_sha3_endian (SPDXRef-Package-qtbase-qt-3rdparty-sources-Core-Attribution-sha3-endian-aac38e9857eb)
+  Version: 1.0.0
+  License: BSD-2-Clause
+  Source: NOASSERTION
+  Copyright: Copyright (c) 1998-2013, Brian Gladman, Worcester, UK. All rights reserved.
+
+[qtbase] Core_Attribution_sha3_keccak (SPDXRef-Package-qtbase-qt-3rdparty-sources-Core-Attribution-sha3-keccak-aac38e9857eb)
+  Version: 3.2
+  License: CC0-1.0
+  Source: NOASSERTION
+  Copyright: Guido Bertoni, Joan Daemen, Michaël Peeters and Gilles Van Assche.
+To the extent possible under law, the implementers have waived all copyright
+and related or neighboring rights to the source code in this file.
+
+[qtbase] Core_Attribution_siphash (SPDXRef-Package-qtbase-qt-3rdparty-sources-Core-Attribution-siphash-aac38e9857eb)
+  Version: unknown
+  License: CC0-1.0
+  Source: https://raw.githubusercontent.com/veorq/SipHash/adcbf09b1684a718f594faa650ffc56bacdb0777/siphash24.c
+  Copyright: Copyright (C) 2012-2014 Jean-Philippe Aumasson
+Copyright (C) 2012-2014 Daniel J. Bernstein <djb@cr.yp.to>
+Copyright (C) 2016 Intel Corporation
+
+[qtbase] Core_Attribution_tika-mimetypes (SPDXRef-Package-qtbase-qt-3rdparty-sources-Core-Attribution-tika-mimetypes-aac38e9857eb)
+  Version: c29724782854bb5a319f4a1940d0828a58ace3f9
+  License: Apache-2.0
+  Source: https://github.com/apache/tika/blob/c29724782854bb5a319f4a1940d0828a58ace3f9/tika-core/src/main/resources/org/apache/tika/mime/tika-mimetypes.xml
+  Copyright: Copyright 2026 The Apache Software Foundation
+
+[qtbase] Core_Attribution_tinycbor (SPDXRef-Package-qtbase-qt-3rdparty-sources-Core-Attribution-tinycbor-aac38e9857eb)
+  Version: 7.1
+  License: MIT
+  Source: https://github.com/intel/tinycbor/archive/v7.1/tinycbor-7.1.tar.gz
+  Copyright: Copyright (C) 2015-2026 Intel Corporation
+
+[qtbase] Core_Attribution_tlexpected (SPDXRef-Package-qtbase-qt-3rdparty-sources-Core-Attribution-tlexpected-aac38e9857eb)
+  Version: 41d3e1f48d682992a2230b2a715bca38b848b269
+  License: CC0-1.0
+  Source: https://github.com/TartanLlama/expected/blob/41d3e1f48d682992a2230b2a715bca38b848b269/include/tl/expected.hpp
+  Copyright: To the extent possible under law, Sy Brand has waived all copyright and related or neighboring rights to the expected library. This work is published from: United Kingdom.
+
+[qtbase] Core_Attribution_unicode-character-database (SPDXRef-Package-qtbase-qt-3rdparty-sources-Core-Attribution-unicode-character-database-aac38e9857eb)
+  Version: 36
+  License: Unicode-3.0
+  Source: https://www.unicode.org/ucd/
+  Copyright: Copyright (C) 1991-2025 Unicode, Inc.
+
+[qtbase] Core_Attribution_unicode-cldr (SPDXRef-Package-qtbase-qt-3rdparty-sources-Core-Attribution-unicode-cldr-aac38e9857eb)
+  Version: v48.2
+  License: Unicode-3.0
+  Source: https://cldr.unicode.org/
+  Copyright: Copyright (C) 2004-2025 Unicode, Inc.
+
+[qtbase] Gui_Attribution_aglfn (SPDXRef-Package-qtbase-qt-3rdparty-sources-Gui-Attribution-aglfn-aac38e9857eb)
+  Version: 1.7
+  License: BSD-3-Clause
+  Source: https://github.com/adobe-type-tools/agl-aglfn
+  Copyright: Copyright 2002, 2003, 2005, 2006, 2008, 2010, 2015 Adobe Systems
+
+[qtbase] Gui_Attribution_d3d12memoryallocator (SPDXRef-Package-qtbase-qt-3rdparty-sources-Gui-Attribution-d3d12memoryallocator-aac38e9857eb)
+  Version: v3.1.0
+  License: MIT
+  Source: https://github.com/GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator
+  Copyright: Copyright (c) 2019-2026 Advanced Micro Devices, Inc. All rights reserved.
+
+[qtbase] Gui_Attribution_emoji-segmenter (SPDXRef-Package-qtbase-qt-3rdparty-sources-Gui-Attribution-emoji-segmenter-aac38e9857eb)
+  Version: 0.4.0
+  License: Apache-2.0
+  Source: https://github.com/google/emoji-segmenter/releases/tag/0.4.0
+  Copyright: Copyright 2019 Google LLC
+
+[qtbase] Gui_Attribution_grayraster (SPDXRef-Package-qtbase-qt-3rdparty-sources-Gui-Attribution-grayraster-aac38e9857eb)
+  Version: unknown
+  License: FTL OR GPL-2.0-only
+  Source: http://www.freetype.org
+  Copyright: Copyright 2000-2016 by David Turner, Robert Wilhelm, and Werner Lemberg.
+
+[qtbase] Gui_Attribution_icc-srgb-color-profile (SPDXRef-Package-qtbase-qt-3rdparty-sources-Gui-Attribution-icc-srgb-color-profile-aac38e9857eb)
+  Version: unknown
+  License: LicenseRef-ICC-License
+  Source: http://www.color.org/
+  Copyright: Copyright International Color Consortium, 2015
+
+[qtbase] Gui_Attribution_md4c (SPDXRef-Package-qtbase-qt-3rdparty-sources-Gui-Attribution-md4c-aac38e9857eb)
+  Version: 0.6.0
+  License: MIT
+  Source: https://github.com/mity/md4c/releases/tag/v0.6.0
+  Copyright: Copyright © 2016-2026 Martin Mitáš
+
+[qtbase] Gui_Attribution_opengl-es2-headers (SPDXRef-Package-qtbase-qt-3rdparty-sources-Gui-Attribution-opengl-es2-headers-aac38e9857eb)
+  Version: Revision 27673
+  License: MIT
+  Source: https://www.khronos.org/
+  Copyright: Copyright (c) 2013-2014 The Khronos Group Inc.
+
+[qtbase] Gui_Attribution_opengl-headers (SPDXRef-Package-qtbase-qt-3rdparty-sources-Gui-Attribution-opengl-headers-aac38e9857eb)
+  Version: Revision 27684
+  License: MIT
+  Source: https://www.khronos.org/
+  Copyright: Copyright (c) 2013-2014 The Khronos Group Inc.
+
+[qtbase] Gui_Attribution_rhi-miniengine-d3d12-mipmap (SPDXRef-Package-qtbase-qt-3rdparty-sources-Gui-Attribution-rhi-miniengine-d3d12-mipmap-aac38e9857eb)
+  Version: 0aa79bad78992da0b6a8279ddb9002c1753cb849
+  License: MIT
+  Source: https://github.com/microsoft/DirectX-Graphics-Samples
+  Copyright: Copyright (c) 2015 Microsoft
+
+[qtbase] Gui_Attribution_smooth-scaling-algorithm (SPDXRef-Package-qtbase-qt-3rdparty-sources-Gui-Attribution-smooth-scaling-algorithm-aac38e9857eb)
+  Version: unknown
+  License: BSD-2-Clause AND Imlib2
+  Source: NOASSERTION
+  Copyright: Copyright (C) 2004, 2005 Daniel M. Duley.
+(C) Carsten Haitzler and various contributors.
+(C) Willem Monsuwe <willem@stack.nl>
+
+[qtbase] Gui_Attribution_vulkan-xml-spec (SPDXRef-Package-qtbase-qt-3rdparty-sources-Gui-Attribution-vulkan-xml-spec-aac38e9857eb)
+  Version: 1.4.308
+  License: Apache-2.0 OR MIT
+  Source: https://www.khronos.org/
+  Copyright: Copyright (c) 2015-2025 The Khronos Group Inc.
+
+[qtbase] Gui_Attribution_vulkanmemoryallocator (SPDXRef-Package-qtbase-qt-3rdparty-sources-Gui-Attribution-vulkanmemoryallocator-aac38e9857eb)
+  Version: 3.3.0
+  License: MIT
+  Source: https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator
+  Copyright: Copyright (c) 2017-2025 Advanced Micro Devices, Inc. All rights reserved.
+
+[qtbase] Gui_Attribution_webgradients (SPDXRef-Package-qtbase-qt-3rdparty-sources-Gui-Attribution-webgradients-aac38e9857eb)
+  Version: unknown
+  License: MIT
+  Source: https://webgradients.com/
+  Copyright: Copyright (c) 2017 itmeo
+
+[qtbase] Gui_Attribution_xserverhelper (SPDXRef-Package-qtbase-qt-3rdparty-sources-Gui-Attribution-xserverhelper-aac38e9857eb)
+  Version: unknown
+  License: X11 AND HPND
+  Source: https://www.x.org/
+  Copyright: Copyright (c) 1987, 1988 X Consortium
+Copyright 1987, 1988 by Digital Equipment Corporation, Maynard, Massachusetts.
+
+[qtbase] Gui_Attribution_xsvg (SPDXRef-Package-qtbase-qt-3rdparty-sources-Gui-Attribution-xsvg-aac38e9857eb)
+  Version: 0.2.1
+  License: HPND-sell-variant
+  Source: https://cairographics.org/snapshots/xsvg-0.2.1.tar.gz
+  Copyright: Copyright 2002 USC/Information Sciences Institute
+
+[qtbase] Gui_Attribution_zlib (SPDXRef-Package-qtbase-qt-3rdparty-sources-Gui-Attribution-zlib-aac38e9857eb)
+  Version: 1.4
+  License: Zlib
+  Source: https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz
+  Copyright: (C) 1995-2026 Jean-loup Gailly and Mark Adler
+
+[qtbase] Network_Attribution_libpsl (SPDXRef-Package-qtbase-qt-3rdparty-sources-Network-Attribution-libpsl-aac38e9857eb)
+  Version: 664f3dc85259ec65e30248a61fa1c45b7b0e4c3f
+  License: BSD-3-Clause
+  Source: https://github.com/rockdaboot/libpsl
+  Copyright: Copyright 2014-2016 The Chromium Authors. All rights reserved.
+
+[qtbase] Network_Attribution_psl-data (SPDXRef-Package-qtbase-qt-3rdparty-sources-Network-Attribution-psl-data-aac38e9857eb)
+  Version: 2026-05-14_08-35-31_UTC
+  License: MPL-2.0
+  Source: https://publicsuffix.org/list/public_suffix_list.dat
+  Copyright: The list was originally provided by Jo Hermans <jo.hermans@gmail.com>.
+It is now maintained on github (https://github.com/publicsuffix/list).
+
+[qtbase] Network_Attribution_zlib (SPDXRef-Package-qtbase-qt-3rdparty-sources-Network-Attribution-zlib-aac38e9857eb)
+  Version: 1.4
+  License: Zlib
+  Source: https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz
+  Copyright: (C) 1995-2026 Jean-loup Gailly and Mark Adler
+
+[qtbase] Platform_Attribution_extra-cmake-modules (SPDXRef-Package-qtbase-qt-3rdparty-sources-Platform-Attribution-extra-cmake-modules-aac38e9857eb)
+  Version: 5.84.0
+  License: BSD-3-Clause
+  Source: https://api.kde.org/ecm/
+  Copyright: Copyright © 2011-2018 The KDE community
+
+[qtbase] Platform_Attribution_kwin (SPDXRef-Package-qtbase-qt-3rdparty-sources-Platform-Attribution-kwin-aac38e9857eb)
+  Version: 5.13.4
+  License: BSD-3-Clause
+  Source: https://www.kde.org/
+  Copyright: Copyright 2014 Alex Merry <alex.merry@kde.org>
+Copyright 2014 Martin Gräßlin <mgraesslin@kde.org>
+Copyright (c) 2006,2007 Laurent Montel, <montel@kde.org>
+
+[qtbase] QWindowsIntegrationPlugin_Attribution_wintab (SPDXRef-Package-qtbase-qt-3rdparty-sources-QWindowsIntegrationPlugin-Attribution-wintab-aac38e9857eb)
+  Version: unknown
+  License: LicenseRef-Lcs-Telegraphics
+  Source: NOASSERTION
+  Copyright: Copyright 1991-1998 by LCS/Telegraphics.
+
+[qtbase] BundledFreetype (SPDXRef-Package-qtbase-qt-bundled-3rdparty-module-BundledFreetype-aac38e9857eb)
+  Version: 2.15.0
+  License: FTL OR GPL-2.0-only
+  Source: https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.gz
+  Copyright: Copyright (c) 2007-2014 Adobe Systems Incorporated
+Copyright (c) 2004-2026 Albert Chin-A-Young
+Copyright (c) 2018-2026 Armin Hasitzka, David Turner, Robert Wilhelm, and Werner Lemberg
+Copyright (c) 2000 Computing Research Labs, New Mexico State University
+Copyright (c) 1996-2026 David Turner, Robert Wilhelm, Dominik Röttsches, and Werner Lemberg
+Copyright (c) 2004-2026 David Turner, Robert Wilhelm, Werner Lemberg and George Williams
+Copyright (c) 2022-2026 David Turner, Robert Wilhelm, Werner Lemberg, and Moazin Khatti
+Copyright (c) 2008-2026 David Turner, Robert Wilhelm, Werner Lemberg, and suzuki toshiya
+Copyright (c) 2003-2026 David Turner, Robert Wilhelm, and Werner Lemberg
+Copyright (c) 2005-2026 David Turner
+Copyright (c) 2007-2026 Derek Clegg and Michael Toftdal
+Copyright (c) 2007 Dmitry Timoshkov for Codeweavers
+Copyright (c) 2001-2015 Francesco Zappa Nardelli
+Copyright (c) 2005, 2007, 2008, 2013 George Williams
+Copyright (c) 2013-2026 Google, Inc. Google Author(s) Behdad Esfahbod and Stuart Gill
+Copyright (c) 2013-2022 Google, Inc.
+Copyright (c) 2003 Huw D M Davies for Codeweavers
+Copyright (c) 2010-2026 Joel Klinghed
+Copyright (c) 1996-2026 Just van Rossum, David Turner, Robert Wilhelm, and Werner Lemberg
+Copyright (c) 2003-2026 Masatake YAMATO and Redhat K.K.
+Copyright (c) 2004-2026 Masatake YAMATO, Redhat K.K, David Turner, Robert Wilhelm, and Werner Lemberg
+Copyright (c) 2019-2026 Nikhil Ramakrishnan, David Turner, Robert Wilhelm, and Werner Lemberg
+Copyright (c) 2009-2026 Oran Agra and Mickey Gabel
+Copyright (c) 2007-2026 Rahul Bhalerao <rahul.bhalerao@redhat.com>
+Copyright (c) 2002-2026 Roberto Alameda
+Copyright (c) 2015-2026 Werner Lemberg
+Copyright (c) 2004-2026 suzuki toshiya, Masatake YAMATO, Red Hat K.K., David Turner, Robert Wilhelm, and Werner Lemberg
+Copyright (c) 2019 nyorain
+Copyright (c) 2022-2026 David Turner, Robert Wilhelm, Werner Lemberg, George Williams, and Dominik Röttsches
+Copyright (C) 2009, 2023  Red Hat, Inc.
+
+[qtbase] BundledHarfbuzz (SPDXRef-Package-qtbase-qt-bundled-3rdparty-module-BundledHarfbuzz-aac38e9857eb)
+  Version: 15.1.0
+  License: MIT
+  Source: https://github.com/harfbuzz/harfbuzz/releases/tag/15.1.0
+  Copyright: Copyright © 2010-2022  Google, Inc.
+Copyright © 2015-2020  Ebrahim Byagowi
+Copyright © 2019,2020  Facebook, Inc.
+Copyright © 2012,2015  Mozilla Foundation
+Copyright © 2011  Codethink Limited
+Copyright © 2008,2010  Nokia Corporation and/or its subsidiary(-ies)
+Copyright © 2009  Keith Stribley
+Copyright © 2011  Martin Hosken and SIL International
+Copyright © 2007  Chris Wilson
+Copyright © 2005,2006,2020,2021,2022,2023  Behdad Esfahbod
+Copyright © 2004,2007,2008,2009,2010,2013,2021,2022,2023  Red Hat, Inc.
+Copyright © 1998-2005  David Turner and Werner Lemberg
+Copyright © 2016  Igalia S.L.
+Copyright © 2022  Matthias Clasen
+Copyright © 2018,2021  Khaled Hosny
+Copyright © 2018,2019,2020  Adobe, Inc
+Copyright © 2013-2015  Alexei Podtelezhnikov
+
+[qtbase] BundledLibjpeg (SPDXRef-Package-qtbase-qt-bundled-3rdparty-module-BundledLibjpeg-aac38e9857eb)
+  Version: 3.2.1
+  License: IJG AND BSD-3-Clause
+  Source: https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.0/libjpeg-turbo-3.2.1.tar.gz
+  Copyright: Copyright (C) 2009-2026 D. R. Commander
+Copyright (C) 1991-1998 Thomas G. Lane
+Copyright (C) 2009 Pierre Ossman for Cendio AB
+Copyright (C) 1999-2006 MIYASAKA Masaru
+Copyright (C) 1999 Ken Murchison
+Copyright (C) 2015-2016, 2018, 2022 Matthieu Darbois
+Copyright (C) 2018 Matthias Räncker
+Copyright (C) 2019-2020 Arm Limited
+Copyright (C) 2022 Felix Hanau
+Copyright (C) 1997-1998 Thomas G. Lane, Todd Newman
+Copyright (C) 2021 Alex Richardson
+Copyright (C) 2015, 2020 Google, Inc.
+Copyright (C) 2013 Linaro Limited
+Copyright (C) 2014 Olle Liljenzin
+Copyright (C) 1991-2020 Thomas G. Lane, Guido Vollbeding
+
+
+[qtbase] BundledLibpng (SPDXRef-Package-qtbase-qt-bundled-3rdparty-module-BundledLibpng-aac38e9857eb)
+  Version: 1.6.59
+  License: Libpng AND libpng-2.0
+  Source: https://download.sourceforge.net/libpng/libpng-1.6.59.tar.xz
+  Copyright: Copyright (c) 1995-2026 The PNG Reference Library Authors
+Copyright (c) 2000-2026 Cosmin Truta
+Copyright (c) 1998-2018 Glenn Randers-Pehrson
+Copyright (c) 1996-1997 Andreas Dilger
+Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.
+Copyright (c) 2000-2017 Simon-Pierre Cadieux
+Copyright (c) 2000-2017 Eric S. Raymond
+Copyright (c) 2000-2017 Mans Rullgard
+Copyright (c) 2000-2017 Gilles Vollant
+Copyright (c) 2000-2017 James Yu
+Copyright (c) 2000-2017 Mandar Sahastrabuddhe
+Copyright (c) 1998-2000 Tom Lane
+Copyright (c) 1998-2000 Willem van Schaik
+Copyright (c) 1996-1997 John Bowler
+Copyright (c) 1996-1997 Kevin Bracey
+Copyright (c) 1996-1997 Sam Bushell
+Copyright (c) 1996-1997 Magnus Holmgren
+Copyright (c) 1996-1997 Greg Roelofs
+Copyright (c) 1996-1997 Tom Tanner
+Copyright (c) 1995-1996 Dave Martindale
+Copyright (c) 1995-1996 Paul Schmidt
+Copyright (c) 1995-1996 Tim Wegner
+
+[qtbase] BundledPcre2 (SPDXRef-Package-qtbase-qt-bundled-3rdparty-module-BundledPcre2-aac38e9857eb)
+  Version: 10.49
+  License: LicenseRef-BSD-3-Clause-with-PCRE2-Binary-Like-Packages-Exception
+  Source: https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2
+  Copyright: Copyright (c) 1997-2007 University of Cambridge
+Copyright (c) 2007-2024 Philip Hazel
+Copyright (c) 2010-2024 Zoltan Herczeg
+
+[qtbase] BundledZLIB (SPDXRef-Package-qtbase-qt-bundled-3rdparty-module-BundledZLIB-aac38e9857eb)
+  Version: 1.4
+  License: Zlib
+  Source: https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz
+  Copyright: (C) 1995-2026 Jean-loup Gailly and Mark Adler
+
+[qtbase] Core (SPDXRef-Package-qtbase-qt-module-Core-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] GlobalConfigPrivate (SPDXRef-Package-qtbase-qt-module-GlobalConfigPrivate-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] Gui (SPDXRef-Package-qtbase-qt-module-Gui-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] Network (SPDXRef-Package-qtbase-qt-module-Network-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] OpenGL (SPDXRef-Package-qtbase-qt-module-OpenGL-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] Platform (SPDXRef-Package-qtbase-qt-module-Platform-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] PlatformModuleInternal (SPDXRef-Package-qtbase-qt-module-PlatformModuleInternal-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] PlatformPluginInternal (SPDXRef-Package-qtbase-qt-module-PlatformPluginInternal-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] Widgets (SPDXRef-Package-qtbase-qt-module-Widgets-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] QGifPlugin (SPDXRef-Package-qtbase-qt-plugin-QGifPlugin-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] QICOPlugin (SPDXRef-Package-qtbase-qt-plugin-QICOPlugin-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] QJpegPlugin (SPDXRef-Package-qtbase-qt-plugin-QJpegPlugin-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] QModernWindowsStylePlugin (SPDXRef-Package-qtbase-qt-plugin-QModernWindowsStylePlugin-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] QNLMNIPlugin (SPDXRef-Package-qtbase-qt-plugin-QNLMNIPlugin-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] QSchannelBackendPlugin (SPDXRef-Package-qtbase-qt-plugin-QSchannelBackendPlugin-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] QTlsBackendCertOnlyPlugin (SPDXRef-Package-qtbase-qt-plugin-QTlsBackendCertOnlyPlugin-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] QTuioTouchPlugin (SPDXRef-Package-qtbase-qt-plugin-QTuioTouchPlugin-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] QWindowsIntegrationPlugin (SPDXRef-Package-qtbase-qt-plugin-QWindowsIntegrationPlugin-aac38e9857eb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtbase.git@5af1a37e31a869cd6eb8a73d82e2c71a450e6634
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] WrapAtomic (SPDXRef-Package-qtbase-system-3rdparty-WrapAtomic-aac38e9857eb)
+  Version: unknown
+  License: NOASSERTION
+  Source: NOASSERTION
+  Copyright: NOASSERTION
+
+[qtsvg] Svg (SPDXRef-Package-qtsvg-qt-module-Svg-b6146037cc17)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtsvg.git@ce2d9787bf7c6e4d9ab79b33b99ebbcfec7aef00
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtsvg] QSvgIconPlugin (SPDXRef-Package-qtsvg-qt-plugin-QSvgIconPlugin-b6146037cc17)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtsvg.git@ce2d9787bf7c6e4d9ab79b33b99ebbcfec7aef00
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtsvg] QSvgPlugin (SPDXRef-Package-qtsvg-qt-plugin-QSvgPlugin-b6146037cc17)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+  Source: git://code.qt.io/qt/qtsvg.git@ce2d9787bf7c6e4d9ab79b33b99ebbcfec7aef00
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qttranslations] Translations (SPDXRef-Package-qttranslations-qt-translation-Translations-fc561cc574bb)
+  Version: 6.12.1
+  License: LicenseRef-Qt-Commercial OR BSD-3-Clause
+  Source: git://code.qt.io/qt/qttranslations.git
+  Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+
+[qtbase] LicenseRef-BSD-3-Clause-with-PCRE2-Binary-Like-Packages-Exception
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+    1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+    2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+    3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+EXEMPTION FOR BINARY LIBRARY-LIKE PACKAGES
+------------------------------------------
+
+The second condition in the BSD licence (covering binary redistributions) does not apply all the way down a chain of software. If binary package A includes PCRE2, it must respect the condition, but if package B is software that includes package A, the condition is not imposed on package B unless it uses PCRE2 independently.
+
+
+[qtbase] LicenseRef-ICC-License
+For the file sRGB2014.icc:
+
+Copyright International Color Consortium, 2015
+
+This profile is made available by the International Color Consortium, and may be copied,
+distributed, embedded, made, used, and sold without restriction. Altered versions of this
+profile shall have the original identification and copyright information removed and
+shall not be misrepresented as the original profile.
+
+(original source location: http://www.color.org/srgbprofiles.xalter)
+
+
+[qtbase] LicenseRef-Lcs-Telegraphics
+The text and information contained in this file may be freely used,
+copied, or distributed without compensation or licensing restrictions.
+
+
+[qtbase] LicenseRef-Qt-Commercial
+Licensees holding valid commercial Qt licenses may use this software in
+accordance with the the terms contained in a written agreement between
+you and The Qt Company. Alternatively, the terms and conditions that were
+accepted by the licensee when buying and/or downloading the
+software do apply.
+
+For the latest licensing terms and conditions, see https://www.qt.io/terms-conditions.
+For further information use the contact form at https://www.qt.io/contact-us.
+
+
+[qtbase] LicenseRef-SHA1-Public-Domain
+100% free public domain implementation of the SHA-1 algorithm
+by Dominik Reichl <dominik.reichl@t-online.de>
+Web: http://www.dominik-reichl.de/
+
+
+[qtsvg] LicenseRef-Qt-Commercial
+Licensees holding valid commercial Qt licenses may use this software in
+accordance with the the terms contained in a written agreement between
+you and The Qt Company. Alternatively, the terms and conditions that were
+accepted by the licensee when buying and/or downloading the
+software do apply.
+
+For the latest licensing terms and conditions, see https://www.qt.io/terms-conditions.
+For further information use the contact form at https://www.qt.io/contact-us.
+
+
+[qttranslations] LicenseRef-Qt-Commercial
+Licensees holding valid commercial Qt licenses may use this software in
+accordance with the the terms contained in a written agreement between
+you and The Qt Company. Alternatively, the terms and conditions that were
+accepted by the licensee when buying and/or downloading the
+software do apply.
+
+For the latest licensing terms and conditions, see https://www.qt.io/terms-conditions.
+For further information use the contact form at https://www.qt.io/contact-us.
+

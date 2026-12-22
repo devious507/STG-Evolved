@@ -17,6 +17,12 @@ DLL = re.compile(r'^\s*([A-Za-z0-9_.-]+\.dll)\s*$', re.I | re.M)
 API_SET = re.compile(r'^(api-ms-win-|ext-ms-win-)', re.I)
 MSVC_RUNTIME = re.compile(r'^(?:vcruntime140(?:_\w+)?|msvcp140(?:_\w+)?|concrt140|vccorlib140)\.dll$', re.I)
 OMITTED_GRAPHICS_DLLS = {'dxcompiler.dll', 'dxil.dll', 'd3dcompiler_47.dll'}
+QT_NOTICE_FILES = (
+    'README.txt', 'LLVMPIPE-NOTICE.txt', 'LLVM-NOTICE.txt',
+    'QT-DEPENDENCY-NOTICES.txt', 'QT-FILE-NOTICES.txt',
+    'qtbase/LICENSES/GPL-3.0-only.txt', 'qtbase/LICENSES/LGPL-3.0-only.txt',
+    'qtbase/src/gui/util/LICENSE.XSVG.txt', 'qttranslations/LICENSES/BSD-3-Clause.txt',
+)
 
 
 def cmake_cache(path):
@@ -117,6 +123,13 @@ def deploy_qt(deployqt, executable):
                     str(executable)], check=True)
 
 
+def copy_qt_notices(source, destination):
+    missing = [name for name in QT_NOTICE_FILES if not (source / name).is_file()]
+    if missing:
+        raise ValueError('Missing Qt notice files: ' + ', '.join(missing))
+    shutil.copytree(source, destination)
+
+
 def verify_graphics_contents(folder):
     unwanted = [p.relative_to(folder) for p in folder.rglob('*')
                 if p.is_file() and p.name.lower() in OMITTED_GRAPHICS_DLLS]
@@ -203,6 +216,7 @@ def main():
         raise ValueError('Project LICENSE not found')
     (args.output / 'licenses').mkdir(exist_ok=True)
     shutil.copy2(license_file, args.output / 'licenses' / 'STG-Evolved-LICENSE.txt')
+    copy_qt_notices(source / 'packaging' / 'windows' / 'qt-notices', args.output / 'licenses' / 'qt')
 
     before = {p.name.lower(): hashlib.sha256(p.read_bytes()).digest()
               for p in args.output.glob('*.dll')}
@@ -231,6 +245,7 @@ def main():
         f'Executable SHA-256: {executable_hash}\n'
         'Source and GPL license: https://github.com/devious507/STG-Evolved\n'
         'Qt license and source information: https://doc.qt.io/qt-6/licensing.html\n'
+        'Qt, Mesa and LLVM notices and source references: licenses/qt/README.txt\n'
         'Net-SNMP source: https://www.net-snmp.org/download.html\n'
         'OpenSSL source: https://www.openssl.org/source/\n'
         'Conan package license files are included under licenses when provided.\n',
