@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+PackageIdentifier: Devious507.STGEvolved
+PackageVersion: '@VERSION@'
+PackageLocale: en-US
+Publisher: devious507
+PublisherUrl: https://github.com/devious507
+PackageName: STG Evolved
+PackageUrl: https://github.com/devious507/STG-Evolved
+License: GPL-3.0-or-later
+LicenseUrl: https://github.com/devious507/STG-Evolved/blob/main/LICENSE
+ShortDescription: SNMP traffic graphing utility
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

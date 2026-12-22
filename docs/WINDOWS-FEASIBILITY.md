@@ -72,3 +72,7 @@ After committing the candidate source and building a new test folder with the co
 Use the newly built folder containing the current notice index; the helper refuses to overwrite an existing ZIP or checksum. It checks key runtime and notice files, verifies the executable hash and clean tracked-source state in `README-test.txt`, and retains that file as provenance. This metadata does not verify untracked source files or every dynamically loaded dependency. The ZIP includes an unsigned-candidate README, the full portable folder, and a separate SHA-256 file.
 
 Extract the ZIP on the target Windows machine and test launch, interface discovery, and live monitoring. This is an unsigned test candidate, not a published release. Before publication, follow the project's Windows signing and release review requirements; signing or changing any contents requires a fresh archive, checksum, and final-artifact test.
+
+## WinGet feasibility
+
+The maintainer tested a local WinGet manifest for the unsigned `0.1.0-rc.1` ZIP. The WinGet-installed app opened on the Windows 11 build PC, with DLLs, plugins and notices present. On the Windows 10 Home 22H2 VM, the WinGet-installed executable opened, discovered interfaces and monitored live CMTS traffic. This was a local test, not a public WinGet submission or a test of a signed final release. Details and a draft three-file public manifest are in [packaging/windows/winget](../packaging/windows/winget/README.md).

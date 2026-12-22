@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.10.0.schema.json
+PackageIdentifier: Devious507.STGEvolved
+PackageVersion: '@VERSION@'
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: stg_evolved.exe
+    PortableCommandAlias: stg_evolved
+Installers:
+  - Architecture: x64
+    InstallerUrl: '@RELEASE_ZIP_HTTPS_URL@'
+    InstallerSha256: '@RELEASE_ZIP_SHA256@'
+ManifestType: installer
+ManifestVersion: 1.10.0
