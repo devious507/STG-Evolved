@@ -67,6 +67,12 @@ class CandidateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Qt6Svg'):
             candidate.prepare(self.folder, self.output, '1.0.0-rc.1')
 
+    def test_missing_qt_license_is_rejected(self):
+        (self.folder / 'licenses/qt/qtbase/LICENSES/GPL-3.0-only.txt').unlink()
+        with self.assertRaisesRegex(ValueError, 'GPL-3.0-only'):
+            candidate.prepare(self.folder, self.output, '1.0.0-rc.1')
+        self.assertEqual(list(self.output.iterdir()), [])
+
     def test_failed_archive_copy_removes_partial_zip(self):
         original_open = Path.open
 

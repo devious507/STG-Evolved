@@ -16,6 +16,10 @@ REQUIRED = (
     'licenses/STG-Evolved-LICENSE.txt', 'licenses/qt/README.txt',
     'licenses/qt/LLVMPIPE-NOTICE.txt', 'licenses/qt/LLVM-NOTICE.txt',
     'licenses/qt/QT-DEPENDENCY-NOTICES.txt', 'licenses/qt/QT-FILE-NOTICES.txt',
+    'licenses/qt/qtbase/LICENSES/GPL-3.0-only.txt',
+    'licenses/qt/qtbase/LICENSES/LGPL-3.0-only.txt',
+    'licenses/qt/qtbase/src/gui/util/LICENSE.XSVG.txt',
+    'licenses/qt/qttranslations/LICENSES/BSD-3-Clause.txt',
     'licenses/net-snmp/COPYING', 'licenses/openssl/LICENSE.txt',
     'licenses/pcre/LICENCE', 'licenses/zlib/LICENSE', 'README-test.txt',
 )
