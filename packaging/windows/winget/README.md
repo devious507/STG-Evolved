@@ -8,6 +8,8 @@ full archive must retain the adjacent Qt and Net-SNMP DLLs, Qt plugins,
 runtime files and notices. This is a binary package; it does not install Qt
 or Net-SNMP as separate WinGet dependencies.
 
+The [0.1.0-preview.2 manifest](manifests/d/Devious507/STGEvolved/Preview/0.1.0-preview.2/) is prepared separately for the published Windows preview. Its package ID is `Devious507.STGEvolved.Preview`, keeping preview installs separate from a future stable package. It points to the [published release](https://github.com/devious507/STG-Evolved/releases/tag/v0.1.0-preview.2) and its verified ZIP checksum. The public multi-file manifest still needs Windows validation and an install test before submission.
+
 ## Local test result
 
 The maintainer reported that the `0.1.0-rc.1` unsigned candidate ZIP was
