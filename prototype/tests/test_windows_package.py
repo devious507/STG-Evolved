@@ -12,6 +12,29 @@ spec.loader.exec_module(package)
 
 
 class PackageTest(unittest.TestCase):
+    def test_deploy_qt_omits_system_graphics_compilers(self):
+        with mock.patch.object(package.subprocess, 'run') as run:
+            package.deploy_qt(Path('windeployqt.exe'), Path('app.exe'))
+        run.assert_called_once_with(
+            ['windeployqt.exe', '--release', '--no-compiler-runtime',
+             '--no-system-d3d-compiler', '--no-system-dxc-compiler', 'app.exe'], check=True)
+
+    def test_graphics_package_requires_renderer_and_rejects_omitted_dlls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            with self.assertRaisesRegex(ValueError, 'renderer'):
+                package.verify_graphics_contents(folder)
+            (folder / 'opengl32sw.dll').touch()
+            package.verify_graphics_contents(folder)
+            subdir = folder / 'plugins'
+            subdir.mkdir()
+            for name in ('DXCOMPILER.DLL', 'dxil.dll', 'd3dcompiler_47.dll'):
+                unwanted = subdir / name
+                unwanted.touch()
+                with self.assertRaisesRegex(ValueError, 'unexpectedly included'):
+                    package.verify_graphics_contents(folder)
+                unwanted.unlink()
+
     def test_runtime_selection_and_copy(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

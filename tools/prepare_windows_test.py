@@ -16,6 +16,7 @@ PACKAGE = re.compile(r'^\s*set\(([^\s()]+)_PACKAGE_FOLDER_RELEASE\s+"([^"\r\n]+)
 DLL = re.compile(r'^\s*([A-Za-z0-9_.-]+\.dll)\s*$', re.I | re.M)
 API_SET = re.compile(r'^(api-ms-win-|ext-ms-win-)', re.I)
 MSVC_RUNTIME = re.compile(r'^(?:vcruntime140(?:_\w+)?|msvcp140(?:_\w+)?|concrt140|vccorlib140)\.dll$', re.I)
+OMITTED_GRAPHICS_DLLS = {'dxcompiler.dll', 'dxil.dll', 'd3dcompiler_47.dll'}
 
 
 def cmake_cache(path):
@@ -110,6 +111,21 @@ def copy_runtime(files, destination):
         copy_unique(dll, destination / dll.name)
 
 
+def deploy_qt(deployqt, executable):
+    subprocess.run([str(deployqt), '--release', '--no-compiler-runtime',
+                    '--no-system-d3d-compiler', '--no-system-dxc-compiler',
+                    str(executable)], check=True)
+
+
+def verify_graphics_contents(folder):
+    unwanted = [p.relative_to(folder) for p in folder.rglob('*')
+                if p.is_file() and p.name.lower() in OMITTED_GRAPHICS_DLLS]
+    if unwanted:
+        raise ValueError('Omitted graphics DLLs unexpectedly included: ' + ', '.join(map(str, unwanted)))
+    if not (folder / 'opengl32sw.dll').is_file():
+        raise ValueError('Qt software OpenGL renderer was not deployed')
+
+
 def imported_dlls(output):
     return {name.lower() for name in DLL.findall(output)}
 
@@ -190,14 +206,14 @@ def main():
 
     before = {p.name.lower(): hashlib.sha256(p.read_bytes()).digest()
               for p in args.output.glob('*.dll')}
-    subprocess.run([str(deployqt), '--release', '--no-compiler-runtime',
-                    str(args.output / executable.name)], check=True)
+    deploy_qt(deployqt, args.output / executable.name)
     for name, digest in before.items():
         candidates = [p for p in args.output.glob('*.dll') if p.name.lower() == name]
         if len(candidates) != 1 or hashlib.sha256(candidates[0].read_bytes()).digest() != digest:
             raise ValueError(f'Qt deployment changed a Conan DLL: {name}')
     if not (args.output / 'platforms' / 'qwindows.dll').is_file():
         raise ValueError('Qt Windows platform plugin was not deployed')
+    verify_graphics_contents(args.output)
     system_root = os.environ.get('SystemRoot')
     if not system_root:
         raise ValueError('SystemRoot is not set')
